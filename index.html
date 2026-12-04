@@ -228,7 +228,7 @@
     .builder-part{margin-bottom:22px;padding:18px;border-radius:20px;background:var(--blue-100);border:1px solid var(--border)}
     .builder-part h3{margin:0 0 4px;color:var(--navy-900);font-size:1.3rem}
     .builder-part .part-note{margin:0 0 12px;color:var(--muted);font-size:.95rem}
-    .builder-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .builder-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
     .routine-zone,.pool-zone{border-radius:16px;padding:12px;min-height:120px;transition:box-shadow .15s ease,background .15s ease}
     .routine-zone{background:#fff9dc;border:2px solid var(--gold-500)}
     .pool-zone{background:rgba(255,255,255,.7);border:2px dashed var(--blue-400)}
@@ -331,8 +331,96 @@
     .md-summary .sum-sub{color:var(--muted);font-size:.92rem}
     .md-journal-link{margin-top:22px;padding:16px 18px;border:1px dashed var(--blue-400);border-radius:16px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
     .md-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy-700);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);z-index:1100}
-    @media(max-width:760px){.builder-columns{grid-template-columns:1fr}.md-tools{grid-template-columns:1fr}}
-    @media(max-width:600px){.builder-part,.md-part{padding:12px}.b-card{padding:8px}.b-text span{display:none}.md-module-head{padding:12px}}
+    @media(max-width:760px){.builder-columns{grid-template-columns:minmax(0,1fr)}.md-tools{grid-template-columns:1fr}}
+    @media(max-width:600px){.builder-part,.md-part{padding:12px}.b-card{padding:8px;gap:6px}.b-actions{flex-wrap:wrap;justify-content:flex-end;max-width:80px}.b-actions button{min-width:36px;min-height:34px}.routine-zone,.pool-zone{padding:8px}.b-text span{display:none}.md-module-head{padding:12px}}
+    /* --- "המסע שלי – 21 ימים" --- */
+    .journey-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#fff9dc,var(--blue-100));border:1px solid var(--gold-500);cursor:pointer;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+    .journey-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,25,43,.10)}
+    .journey-card:focus-visible{outline:3px solid var(--gold-400);outline-offset:2px}
+    .journey-card .j-kicker{display:block;color:var(--gold-600);font-weight:800;font-size:.95rem}
+    .journey-card strong{display:block;font-size:1.35rem;color:var(--navy-900)}
+    .journey-card .j-strip{flex:1 1 260px;max-width:420px}
+    .archive-box{margin-top:18px;padding:12px 16px;border:1px dashed var(--border);border-radius:14px;background:#fff}
+    .archive-box summary{cursor:pointer;font-weight:700;color:var(--muted)}
+    .archive-box .dashboard-grid{margin-top:12px}
+    .j-strip{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin-top:12px}
+    .j-seg{height:12px;border-radius:4px;background:#fff;border:1px solid var(--blue-300)}
+    .j-seg.full{background:var(--gold-400);border-color:var(--gold-500)}
+    .j-seg.partial{background:var(--blue-400);border-color:var(--blue-400)}
+    .j-seg.future{background:transparent;border:1px dashed var(--blue-300)}
+    .j-intro{text-align:center;padding:24px 8px}
+    .j-intro-icon{font-size:3rem}
+    .j-intro h2{border:none;padding:0}
+    .j-intro p{max-width:560px;margin:8px auto;line-height:1.8}
+    .j-big{font-size:1.15rem;padding:14px 28px}
+    .j-header h2{margin-bottom:6px}
+    .j-viewing{margin-bottom:12px;padding:8px 14px;border-radius:12px;background:var(--blue-100);border:1px solid var(--border)}
+    .j-snapshot{padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--navy-700),var(--navy-900));color:#fff;box-shadow:var(--shadow)}
+    .j-snap-title{font-size:1.5rem;font-weight:800;color:var(--gold-400)}
+    .j-snap-facts{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:6px;color:#dbe7ff}
+    .j-snap-facts strong{color:#fff}
+    .j-snapshot .j-seg{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+    .j-snapshot .j-seg.full{background:var(--gold-400);border-color:var(--gold-400)}
+    .j-snapshot .j-seg.partial{background:var(--blue-400);border-color:var(--blue-400)}
+    .j-snapshot .j-seg.future{background:transparent;border:1px dashed rgba(255,255,255,.35)}
+    .j-snap-note{margin-top:10px;color:#c7dcff;font-size:.92rem}
+    .j-board-title{margin:22px 0 4px;color:var(--navy-900)}
+    .j-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+    .j-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 4px;border-radius:14px;border:1px solid var(--blue-300);background:#fff;color:var(--navy-900);cursor:pointer;box-shadow:none;font-family:inherit}
+    .j-tile:hover{transform:translateY(-1px)}
+    .j-tile .j-num{font-size:1.25rem;font-weight:800;line-height:1}
+    .j-tile .j-date{font-size:.78rem;color:var(--muted)}
+    .j-tile .j-icon{font-size:.95rem;min-height:1.1em;line-height:1}
+    .j-tile.full{background:var(--gold-400);border-color:var(--gold-500)}
+    .j-tile.full .j-date{color:var(--navy-700)}
+    .j-tile.partial{background:var(--blue-200);border-color:var(--blue-400)}
+    .j-tile.future{background:transparent;border:1px dashed var(--blue-300);color:#9aaec4;cursor:default}
+    .j-tile.future .j-date{color:#a9bbcf}
+    .j-tile.future:hover{transform:none}
+    .j-tile.today{box-shadow:0 0 0 3px var(--navy-700)}
+    .j-tile.selected{outline:3px solid var(--gold-600);outline-offset:2px}
+    .j-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.9rem;color:var(--muted)}
+    .j-legend span{display:inline-flex;align-items:center;gap:6px}
+    .j-dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--blue-300);background:#fff}
+    .j-dot.full{background:var(--gold-400);border-color:var(--gold-500)}
+    .j-dot.partial{background:var(--blue-200);border-color:var(--blue-400)}
+    .j-dot.future{background:transparent;border-style:dashed}
+    .j-detail{margin-top:18px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--border)}
+    .j-detail-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .j-detail-head h3{margin:0;color:var(--navy-900)}
+    .j-section{margin-top:14px}
+    .j-section h4{margin:0 0 6px;color:var(--navy-700);border-inline-start:4px solid var(--gold-400);padding-inline-start:8px}
+    .j-items,.j-tools{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+    .j-items > li{padding:8px 12px;border-radius:10px;background:var(--blue-100)}
+    .j-item-row,.j-tools li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .j-tools{margin-top:6px;padding-inline-start:12px}
+    .j-tools li{font-size:.93rem}
+    .j-stat{flex:none;font-size:.88rem;font-weight:700;color:var(--muted);background:#fff;border-radius:999px;padding:2px 10px}
+    .j-stat.done{color:var(--navy-900);background:#fff4c2}
+    .j-voices{margin-top:4px;font-size:.88rem;color:var(--muted)}
+    .j-summary{margin-top:18px;padding:18px 20px;border-radius:18px;background:#fff9dc;border:2px solid var(--gold-400)}
+    .j-summary h3{margin:0 0 4px;color:var(--navy-900);font-size:1.5rem}
+    .j-summary h4{margin:14px 0 6px;color:var(--navy-700)}
+    .j-summary p{margin:4px 0}
+    .j-summary-msg{color:var(--navy-700);line-height:1.7}
+    .j-sum-list{margin:6px 0 0;padding-inline-start:20px}
+    .j-sum-list li{margin-bottom:4px}
+    .j-history{margin-top:22px;padding:12px 16px;border-radius:14px;background:var(--blue-100);border:1px solid var(--border)}
+    .j-history summary{cursor:pointer;font-weight:700;color:var(--navy-700)}
+    .j-history ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+    .j-history-btn{width:100%;text-align:start;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--navy-900);cursor:pointer;box-shadow:none}
+    .j-history-btn.current{border-color:var(--gold-500);background:#fff9dc}
+    .b-add-custom{width:100%;margin-top:4px;padding:12px;border-radius:12px;border:2px dashed var(--gold-500);background:#fffdf3;color:var(--navy-900);font-weight:800;cursor:pointer;box-shadow:none}
+    .custom-form{margin-top:4px;padding:12px;border-radius:12px;background:#fff;border:2px solid var(--gold-500)}
+    .custom-form label{margin:8px 0 4px}
+    .custom-form textarea{min-height:60px}
+    .custom-error{margin-top:6px;color:#9b3434;font-weight:700}
+    .b-tag{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;color:var(--success);background:#e8f5ee;border-radius:999px;padding:0 8px;margin:2px 0;width:max-content}
+    .b-card.custom{border-style:solid;border-inline-start:4px solid #7fbf98}
+    .fixed-zone{margin-bottom:12px}
+    .md-day-customs{margin-top:4px}
+    .md-sub{font-weight:800;color:var(--navy-700);margin:4px 0 2px}
+    @media(max-width:600px){.j-board{gap:4px}.j-tile{min-height:58px;padding:6px 2px;border-radius:10px}.j-tile .j-num{font-size:1.05rem}.j-tile .j-date{font-size:.68rem}.j-snap-title{font-size:1.25rem}.j-strip{gap:2px}.journey-card .j-strip{max-width:none}}
   </style>
 </head>
 <body>
@@ -342,7 +430,7 @@
         <h1>תרגול יומי לחיווט מחדש</h1>
         <div class="today-date"><span id="todayLabel"></span><span class="offline-badge" id="offlineBadge" hidden>מצב לא מקוון</span></div>
       </div>
-      <span class="streak" id="streakBadge" title="ימים רצופים שבהם נשמר יומן">🔥 <span id="streakCount">0 ימים</span> ברצף</span>
+      <span class="streak" id="streakBadge" title="המסע שלי – 21 ימים">🌱 <span id="streakCount"></span></span>
     </div>
 
     <div class="install-box" id="installBox" hidden>
@@ -366,11 +454,9 @@
       <div><strong>היום שלי</strong><div class="muted">שגרת התרגול האישית שלכם — בוקר, במהלך היום וערב.</div></div>
       <button id="openDailyBtn" type="button" class="button-yellow">לתרגול של היום</button>
     </div>
-    <div class="dashboard-grid">
-      <div class="stage-card" data-stage="weekly" id="openWeeklyBtn" role="button" tabindex="0"><h3>שבועי</h3><div class="stage-meta" id="weeklyProgressText"></div><div class="progress"><span id="weeklyProgress" style="width:0%"></span></div></div>
-      <div class="stage-card" data-stage="monthly" id="openMonthlyBtn" role="button" tabindex="0"><h3>חודשי</h3><div class="stage-meta" id="monthlyProgressText"></div><div class="progress"><span id="monthlyProgress" style="width:0%"></span></div></div>
-      <div class="stage-card" data-stage="yearly" id="openYearlyBtn" role="button" tabindex="0"><h3>שנתי</h3><div class="stage-meta" id="yearlyProgressText"></div><div class="progress"><span id="yearlyProgress" style="width:0%"></span></div></div>
-      <div class="stage-card trends" id="openTrendsBtn" role="button" tabindex="0"><h3>📈 מגמות יומיות</h3><div class="stage-meta">שביעות רצון, זיהויים, החלפות ותמיכה — יום אחרי יום</div></div>
+    <div class="journey-card" id="openJourneyBtn" role="button" tabindex="0" aria-label="המסע שלי – 21 ימים של תרגול">
+      <div><span class="j-kicker">המסע שלי – 21 ימים של תרגול</span><strong id="journeyCardTitle"></strong><div class="muted" id="journeyCardSub"></div></div>
+      <div class="j-strip" id="journeyCardStrip" aria-hidden="true"></div>
     </div>
 
     <div class="backup-box">
@@ -384,6 +470,16 @@
         <span id="backupStatus" style="font-weight:700"></span>
       </div>
     </div>
+    <details class="archive-box">
+      <summary>ארכיון: המעקב הקודם (שבועי, חודשי, שנתי ומגמות)</summary>
+      <div class="muted" style="margin-top:6px">המסכים הקודמים, כולל הרפלקציות שנכתבו בהם. הם נשמרים כאן לעיון ולא נמחקו.</div>
+      <div class="dashboard-grid">
+      <div class="stage-card" data-stage="weekly" id="openWeeklyBtn" role="button" tabindex="0"><h3>שבועי</h3><div class="stage-meta" id="weeklyProgressText"></div><div class="progress"><span id="weeklyProgress" style="width:0%"></span></div></div>
+      <div class="stage-card" data-stage="monthly" id="openMonthlyBtn" role="button" tabindex="0"><h3>חודשי</h3><div class="stage-meta" id="monthlyProgressText"></div><div class="progress"><span id="monthlyProgress" style="width:0%"></span></div></div>
+      <div class="stage-card" data-stage="yearly" id="openYearlyBtn" role="button" tabindex="0"><h3>שנתי</h3><div class="stage-meta" id="yearlyProgressText"></div><div class="progress"><span id="yearlyProgress" style="width:0%"></span></div></div>
+      <div class="stage-card trends" id="openTrendsBtn" role="button" tabindex="0"><h3>📈 מגמות יומיות</h3><div class="stage-meta">שביעות רצון, זיהויים, החלפות ותמיכה — יום אחרי יום</div></div>
+    </div>
+    </details>
   </div>
 
   <div id="trendsView" class="weekly-view" hidden>
@@ -510,6 +606,11 @@
       <div class="twenty-one-question"><label for="yearlyPreserve">מה אני רוצה לשמר בשנה הקרובה?</label><textarea id="yearlyPreserve"></textarea></div>
       <div class="daily-actions"><button id="saveYearlyBtn" type="button" class="button-blue">שמור מעקב שנתי</button><span id="yearlySaveStatus" class="muted"></span></div>
     </div>
+  </div>
+
+  <div id="journeyView" class="weekly-view" hidden>
+    <button id="backFromJourneyBtn" type="button" class="button-blue back-button">חזור לדאשבורד</button>
+    <div class="dashboard-shell" id="journeyContent"></div>
   </div>
 
   <div id="myDayView" class="my-day-view" hidden>
@@ -1779,6 +1880,7 @@
       // Do not auto-load saved data on init; start with a blank form for today
       // If you want to auto-load, call loadDailyData(getTodayDateStr()) here
       setupMyDay();
+      setupJourney();
       renderSavedList();
       renderDashboardProgress();
       setInterval(checkWeeklyReminder, 30 * 1000);
@@ -1787,6 +1889,7 @@
 
     function showDailyView() {
       document.getElementById('myDayView').hidden = true;
+      document.getElementById('journeyView').hidden = true;
       document.getElementById('trendsView').hidden = true;
       document.getElementById('dashboard').hidden = true;
       document.getElementById('weeklyView').hidden = true;
@@ -1812,8 +1915,7 @@
         }
       };
       renderAnchorCard();
-      const streakEl = document.getElementById('streakCount');
-      if (streakEl) { const streak = getStreak(); streakEl.textContent = streak === 1 ? 'יום אחד' : `${streak} ימים`; }
+      renderJourneyCard();
       const todayLabel = document.getElementById('todayLabel');
       if (todayLabel) todayLabel.textContent = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       renderLastBackup();
@@ -2020,7 +2122,7 @@
     }
 
     function showTrendsView() {
-      ['dashboard', 'dailyView', 'weeklyView', 'monthlyView', 'yearlyView', 'myDayView'].forEach(id => { document.getElementById(id).hidden = true; });
+      ['dashboard', 'dailyView', 'weeklyView', 'monthlyView', 'yearlyView', 'myDayView', 'journeyView'].forEach(id => { document.getElementById(id).hidden = true; });
       document.getElementById('trendsView').hidden = false;
       renderTrends();
       window.scrollTo(0, 0);
@@ -2195,7 +2297,7 @@
 
     const routineParts = [
       { key: 'morning', title: 'שגרת הבוקר שלי', note: '' },
-      { key: 'day', title: 'התרגולים שלי במהלך היום', note: 'החלק הזה קבוע ומופיע תמיד במלואו, בסדר של שלושת שלבי החיווט מחדש: זיהוי ← עצירה ← החלפה (עם ארבעת כלי ההחלפה).', fixed: true },
+      { key: 'day', title: 'התרגולים שלי במהלך היום', note: 'שלושת שלבי החיווט מחדש קבועים ומופיעים תמיד במלואם, בסדר הזה: זיהוי ← עצירה ← החלפה (עם ארבעת כלי ההחלפה). אפשר להוסיף אחריהם תרגולים אישיים משלכם.', fixed: true },
       { key: 'evening', title: 'שגרת הערב שלי', note: 'הסיכום היומי האוטומטי יופיע תמיד בראש אזור הערב — אין צורך להוסיף אותו.' },
     ];
 
@@ -2208,12 +2310,39 @@
     // שלבי "במהלך היום" קבועים: תמיד שלושתם, ותמיד בסדר הזה
     const fixedDayStages = ['d-identify', 'd-stop', 'd-replace'];
 
+    // ---------- תרגולים אישיים ----------
+    // המאגר האישי: dailyRewire-custom-exercises. מחיקה מסמנת isDeleted — השם נשמר כדי שההיסטוריה תמשיך להציג אותו.
+    const customExercisesKey = 'dailyRewire-custom-exercises';
+    const customIcon = '🌱';
+
+    function getCustomExercises() {
+      const list = readJson(customExercisesKey);
+      return Array.isArray(list) ? list.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string' && routineModules[c.timeSection]) : [];
+    }
+
+    function saveCustomExercises(list) {
+      localStorage.setItem(customExercisesKey, JSON.stringify(list));
+    }
+
+    function isCustomId(id) {
+      return typeof id === 'string' && id.startsWith('c-');
+    }
+
+    function customToModule(c) {
+      return { id: c.id, icon: customIcon, title: c.name, desc: c.description || '', custom: true, part: c.timeSection, deleted: !!c.isDeleted };
+    }
+
+    function activeCustomModules(part) {
+      return getCustomExercises().filter(c => !c.isDeleted && c.timeSection === part).map(customToModule);
+    }
+
     function findModule(id) {
       for (const part of Object.keys(routineModules)) {
         const mod = routineModules[part].find(m => m.id === id);
         if (mod) return mod;
       }
-      return null;
+      const custom = getCustomExercises().find(c => c.id === id);
+      return custom ? customToModule(custom) : null;
     }
 
     function readJson(key) {
@@ -2235,17 +2364,39 @@
 
     function normalizeRoutine(raw) {
       const r = raw && typeof raw === 'object' ? raw : {};
+      const customs = getCustomExercises();
+      const isValid = (part, id) => routineModules[part].some(m => m.id === id)
+        || customs.some(c => c.id === id && !c.isDeleted && c.timeSection === part);
       const valid = part => (Array.isArray(r[part]) ? r[part] : [])
-        .filter((id, i, arr) => routineModules[part].some(m => m.id === id) && arr.indexOf(id) === i);
-      return {
+        .filter((id, i, arr) => isValid(part, id) && arr.indexOf(id) === i);
+      const history = (Array.isArray(r.history) ? r.history : [])
+        .filter(v => v && typeof v.from === 'string' && Array.isArray(v.morning) && Array.isArray(v.day) && Array.isArray(v.evening))
+        .sort((a, b) => a.from.localeCompare(b.from));
+      const routine = {
         version: 1,
         morning: valid('morning'),
-        day: [...fixedDayStages],
+        // שלבי "במהלך היום" קבועים ובראש; אחריהם התרגולים האישיים של היום
+        day: [...fixedDayStages, ...valid('day').filter(id => !fixedDayStages.includes(id))],
         evening: valid('evening'),
+        history,
         mantras: Array.isArray(r.mantras) ? r.mantras.filter(s => typeof s === 'string' && s.trim()) : [],
         futureVideoUrl: typeof r.futureVideoUrl === 'string' ? r.futureVideoUrl : '',
         savedAt: r.savedAt || null,
       };
+      // שגרה שנשמרה לפני שהיה תיעוד גרסאות — היא הגרסה הראשונה
+      if (!history.length && routine.savedAt) {
+        history.push({ from: formatDate(new Date(routine.savedAt)), morning: [...routine.morning], day: [...routine.day], evening: [...routine.evening] });
+      }
+      return routine;
+    }
+
+    // השגרה שהייתה בתוקף בתאריך מסוים (לפי גרסאות השגרה). ימים לפני הגרסה הראשונה — לפי הגרסה הראשונה.
+    function routineForDate(dateStr, routine) {
+      const history = (routine || getRoutine()).history;
+      if (!history.length) return null;
+      let version = history[0];
+      history.forEach(v => { if (v.from <= dateStr) version = v; });
+      return version;
     }
 
     function getRoutine() {
@@ -2263,7 +2414,7 @@
     }
 
     function timesText(n) {
-      return n === 1 ? 'פעם אחת' : `${n} פעמים`;
+      return n === 1 ? 'פעם אחת' : n === 2 ? 'פעמיים' : `${n} פעמים`;
     }
 
     function nowTime() {
@@ -2286,7 +2437,7 @@
     }
 
     function hideAllViews() {
-      ['dashboard', 'dailyView', 'weeklyView', 'monthlyView', 'yearlyView', 'trendsView', 'myDayView'].forEach(id => {
+      ['dashboard', 'dailyView', 'weeklyView', 'monthlyView', 'yearlyView', 'trendsView', 'myDayView', 'journeyView'].forEach(id => {
         document.getElementById(id).hidden = true;
       });
     }
@@ -2316,7 +2467,8 @@
     // ---------- מצב א': בניית השגרה ----------
     function openRoutineBuilder() {
       const routine = getRoutine();
-      builderState = { morning: [...routine.morning], day: [...fixedDayStages], evening: [...routine.evening] };
+      builderState = { morning: [...routine.morning], day: routine.day.filter(id => !fixedDayStages.includes(id)), evening: [...routine.evening] };
+      customForm = null;
       document.getElementById('myDayScreen').hidden = true;
       document.getElementById('routineBuilder').hidden = false;
       document.getElementById('cancelRoutineEditBtn').hidden = !routine.savedAt;
@@ -2325,58 +2477,90 @@
     }
 
     function builderCardHtml(mod, part, inRoutine, index, total) {
-      const actions = inRoutine
+      const customActions = mod.custom
+        ? `<button type="button" class="b-move" data-act="custom-edit" aria-label="עריכת התרגול האישי" title="עריכה">✎</button>${inRoutine ? '' : '<button type="button" class="b-remove" data-act="custom-delete" aria-label="מחיקה מהמאגר האישי" title="מחיקה מהמאגר">🗑</button>'}`
+        : '';
+      const actions = customActions + (inRoutine
         ? `<button type="button" class="b-move" data-act="up" aria-label="הזזה למעלה" ${index === 0 ? 'disabled' : ''}>▲</button>
            <button type="button" class="b-move" data-act="down" aria-label="הזזה למטה" ${index === total - 1 ? 'disabled' : ''}>▼</button>
            <button type="button" class="b-remove" data-act="remove" aria-label="הסרה מהשגרה">✕</button>`
-        : `<button type="button" class="b-add" data-act="add" aria-label="הוספה לשגרה">＋</button>`;
-      return `<div class="b-card" data-id="${mod.id}" data-part="${part}" data-from="${inRoutine ? 'routine' : 'pool'}">
+        : `<button type="button" class="b-add" data-act="add" aria-label="הוספה לשגרה">＋</button>`);
+      return `<div class="b-card${mod.custom ? ' custom' : ''}" data-id="${mod.id}" data-part="${part}" data-from="${inRoutine ? 'routine' : 'pool'}">
         <span class="drag-handle" title="גררו" aria-hidden="true">⠿</span>
         <span class="b-icon" aria-hidden="true">${mod.icon}</span>
-        <div class="b-text"><strong>${escapeHtml(mod.title)}</strong><span>${escapeHtml(mod.desc)}</span></div>
+        <div class="b-text"><strong>${escapeHtml(mod.title)}</strong>${mod.custom ? '<em class="b-tag">תרגול אישי</em>' : ''}<span>${escapeHtml(mod.desc)}</span></div>
         <div class="b-actions">${actions}</div>
       </div>`;
     }
 
+    // טופס הוספה/עריכה של תרגול אישי, בתוך המאגר של אותו חלק ביום
+    let customForm = null; // { part, id, name, desc, error }
+
+    function customFormHtml(part) {
+      if (!customForm || customForm.part !== part) {
+        return `<button type="button" class="b-add-custom" data-act="custom-new" data-part="${part}">הוספת תרגול אישי משלי ＋</button>`;
+      }
+      return `<div class="custom-form" data-part="${part}">
+        <strong>${customForm.id ? 'עריכת תרגול אישי' : 'תרגול אישי חדש'}</strong>
+        <label for="customName-${part}">שם התרגול <span class="field-note">חובה</span></label>
+        <input type="text" id="customName-${part}" data-custom="name" maxlength="120" value="${escapeHtml(customForm.name || '')}" placeholder="לדוגמה: האזנה לפודקאסט מרים בדרך הביתה">
+        <label for="customDesc-${part}">תיאור קצר או הנחיה לעצמי <span class="muted">(רשות)</span></label>
+        <textarea id="customDesc-${part}" data-custom="desc" maxlength="500" placeholder="לדוגמה: לבחור פרק שמעורר בי השראה ולהאזין לו בנסיעה">${escapeHtml(customForm.desc || '')}</textarea>
+        ${customForm.error ? `<div class="custom-error" role="alert">${customForm.error}</div>` : ''}
+        <div class="md-row"><button type="button" class="button-blue" data-act="custom-save">שמירת התרגול האישי</button><button type="button" class="button-link" data-act="custom-cancel">ביטול</button></div>
+      </div>`;
+    }
+
+    function captureCustomForm() {
+      if (!customForm) return;
+      const name = document.querySelector('.custom-form [data-custom="name"]');
+      const desc = document.querySelector('.custom-form [data-custom="desc"]');
+      if (name) customForm.name = name.value;
+      if (desc) customForm.desc = desc.value;
+    }
+
     function renderBuilder() {
+      captureCustomForm();
       const container = document.getElementById('builderParts');
       container.innerHTML = routineParts.map(part => {
+        const chosen = builderState[part.key];
+        const pool = [...routineModules[part.key].filter(m => !fixedDayStages.includes(m.id)), ...activeCustomModules(part.key)].filter(m => !chosen.includes(m.id));
+        const chosenHtml = chosen.length
+          ? chosen.map((id, i) => builderCardHtml(findModule(id), part.key, true, i, chosen.length)).join('')
+          : `<div class="zone-empty">${part.fixed ? 'אפשר להוסיף כאן תרגולים אישיים לביצוע במהלך היום' : 'גררו לכאן תרגולים מהמאגר, או לחצו על ＋ ליד תרגול'}</div>`;
+        const poolHtml = (pool.length
+          ? pool.map(m => builderCardHtml(m, part.key, false)).join('')
+          : `<div class="muted" style="padding:6px 10px">${part.fixed ? 'עדיין אין תרגולים אישיים במאגר של החלק הזה.' : 'כל התרגולים של החלק הזה נמצאים בשגרה שלכם ✓'}</div>`) + customFormHtml(part.key);
+        const columns = `<div class="builder-columns">
+            <div class="routine-zone" data-zone="routine" data-part="${part.key}">
+              <div class="zone-label">${part.fixed ? 'התרגולים האישיים שלי במהלך היום' : 'השגרה שלי'}</div>
+              <div class="zone-hint">${chosen.length ? 'אפשר לשנות סדר בגרירה או בחצים' : 'עדיין ריק — זה בסדר להתחיל במעט'}</div>
+              <div class="zone-items">${chosenHtml}</div>
+            </div>
+            <div class="pool-zone" data-zone="pool" data-part="${part.key}">
+              <div class="zone-label">${part.fixed ? 'המאגר האישי שלי' : 'מאגר התרגולים'}</div>
+              <div class="zone-hint">גררו תרגול אל ״${part.fixed ? 'התרגולים האישיים שלי' : 'השגרה שלי'}״ או לחצו על ＋</div>
+              <div class="zone-items">${poolHtml}</div>
+            </div>
+          </div>`;
         if (part.fixed) {
           return `<section class="builder-part" data-part="${part.key}">
             <h3>${part.title}</h3>
             <p class="part-note">${part.note}</p>
-            <div class="routine-zone" data-part="${part.key}">
+            <div class="routine-zone fixed-zone" data-part="${part.key}">
               <div class="zone-label">השגרה שלי · קבוע</div>
               <div class="zone-items">${fixedDayStages.map((id, i) => {
                 const mod = findModule(id);
                 return `<div class="b-card fixed" data-id="${id}" data-from="fixed"><span class="fixed-num">${i + 1}</span><span class="b-icon" aria-hidden="true">${mod.icon}</span><div class="b-text"><strong>${escapeHtml(mod.title)}</strong><span>${escapeHtml(mod.desc)}</span></div></div>`;
               }).join('')}</div>
             </div>
+            ${columns}
           </section>`;
         }
-        const chosen = builderState[part.key];
-        const pool = routineModules[part.key].filter(m => !chosen.includes(m.id));
-        const chosenHtml = chosen.length
-          ? chosen.map((id, i) => builderCardHtml(findModule(id), part.key, true, i, chosen.length)).join('')
-          : '<div class="zone-empty">גררו לכאן תרגולים מהמאגר, או לחצו על ＋ ליד תרגול</div>';
-        const poolHtml = pool.length
-          ? pool.map(m => builderCardHtml(m, part.key, false)).join('')
-          : '<div class="muted" style="padding:10px">כל התרגולים של החלק הזה נמצאים בשגרה שלכם ✓</div>';
         return `<section class="builder-part" data-part="${part.key}">
           <h3>${part.title}</h3>
           ${part.note ? `<p class="part-note">${part.note}</p>` : '<p class="part-note"></p>'}
-          <div class="builder-columns">
-            <div class="routine-zone" data-zone="routine" data-part="${part.key}">
-              <div class="zone-label">השגרה שלי</div>
-              <div class="zone-hint">${chosen.length ? 'אפשר לשנות סדר בגרירה או בחצים' : 'עדיין ריק — זה בסדר להתחיל במעט'}</div>
-              <div class="zone-items">${chosenHtml}</div>
-            </div>
-            <div class="pool-zone" data-zone="pool" data-part="${part.key}">
-              <div class="zone-label">מאגר התרגולים</div>
-              <div class="zone-hint">גררו תרגול אל ״השגרה שלי״ או לחצו על ＋</div>
-              <div class="zone-items">${poolHtml}</div>
-            </div>
-          </div>
+          ${columns}
         </section>`;
       }).join('');
     }
@@ -2396,6 +2580,7 @@
       if (dragJustEnded) return;
       const btn = e.target.closest('button[data-act]');
       if (!btn) return;
+      if (handleCustomAction(btn)) return;
       const card = btn.closest('.b-card');
       const { id, part } = card.dataset;
       const index = builderState[part].indexOf(id);
@@ -2409,6 +2594,62 @@
       if (again && !again.disabled) again.focus();
     }
 
+    function handleCustomAction(btn) {
+      const act = btn.dataset.act;
+      if (!act.startsWith('custom-')) return false;
+      captureCustomForm();
+      const card = btn.closest('.b-card');
+      if (act === 'custom-new') {
+        customForm = { part: btn.dataset.part, id: null, name: '', desc: '' };
+      } else if (act === 'custom-edit') {
+        const c = getCustomExercises().find(x => x.id === card.dataset.id);
+        if (c) customForm = { part: c.timeSection, id: c.id, name: c.name, desc: c.description || '' };
+      } else if (act === 'custom-cancel') {
+        customForm = null;
+      } else if (act === 'custom-save') {
+        const name = (customForm.name || '').trim();
+        if (!name) {
+          customForm.error = 'כדי לשמור, כתבו שם לתרגול.';
+          renderBuilder();
+          const input = document.querySelector('.custom-form [data-custom="name"]');
+          if (input) input.focus();
+          return true;
+        }
+        const list = getCustomExercises();
+        const now = new Date().toISOString();
+        if (customForm.id) {
+          const c = list.find(x => x.id === customForm.id);
+          if (c) { c.name = name; c.description = (customForm.desc || '').trim(); c.updatedAt = now; }
+        } else {
+          list.push({ id: 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, description: (customForm.desc || '').trim(), timeSection: customForm.part, createdAt: now, updatedAt: now, isDeleted: false });
+        }
+        saveCustomExercises(list);
+        showToast(customForm.id ? '✓ התרגול האישי עודכן' : '✓ התרגול נשמר במאגר האישי — אפשר להוסיף אותו לשגרה');
+        customForm = null;
+      } else if (act === 'custom-delete') {
+        const id = card.dataset.id;
+        const list = getCustomExercises();
+        const c = list.find(x => x.id === id);
+        if (!c || !confirm(`למחוק את ״${c.name}״ מהמאגר האישי?\nהתיעוד מימים קודמים יישמר.`)) return true;
+        c.isDeleted = true;
+        c.updatedAt = new Date().toISOString();
+        saveCustomExercises(list);
+        Object.keys(builderState).forEach(part => builderRemove(part, id));
+        // אם התרגול היה בשגרה השמורה — מוציאים אותו ממנה מהיום והלאה
+        const routine = getRoutine();
+        if (routine.savedAt) commitRoutine(routine.morning, routine.day, routine.evening);
+        showToast('התרגול הוסר מהמאגר. התיעוד הקודם נשמר.');
+      }
+      renderBuilder();
+      const form = document.querySelector('.custom-form');
+      if (form) {
+        form.scrollIntoView({ block: 'center' });
+        const input = form.querySelector('[data-custom="name"]');
+        if (input) input.focus();
+      }
+      return true;
+    }
+
     // גרירה עם Pointer Events — עובדת גם בעכבר וגם במגע.
     // במגע גוררים מהידית ⠿ (כדי שאפשר יהיה לגלול את הדף כרגיל), בעכבר — מכל הכרטיס.
     let dragState = null;
@@ -2416,7 +2657,7 @@
 
     function onBuilderPointerDown(e) {
       const card = e.target.closest('.b-card');
-      if (!card || card.dataset.from === 'fixed' || e.target.closest('button')) return;
+      if (!card || card.dataset.from === 'fixed' || e.target.closest('button, input, textarea')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const onHandle = !!e.target.closest('.drag-handle');
       if (e.pointerType !== 'mouse' && !onHandle) return;
@@ -2473,7 +2714,7 @@
       clearDropMarks();
       dragState.target = null;
       const el = document.elementFromPoint(dragState.lastX, dragState.lastY);
-      const zone = el && el.closest('.routine-zone, .pool-zone');
+      const zone = el && el.closest('.routine-zone[data-zone], .pool-zone');
       if (!zone || zone.dataset.part !== dragState.part) return;
       zone.classList.add('drop-target');
       if (zone.dataset.zone === 'pool') {
@@ -2527,9 +2768,26 @@
       dragState = null;
     }
 
+    // שמירת השגרה + גרסה חדשה בהיסטוריה, בתוקף מהיום. כמה שמירות באותו יום — הגרסה של היום מתעדכנת.
+    function commitRoutine(morning, day, evening) {
+      const routine = getRoutine();
+      const customs = getCustomExercises();
+      const alive = id => !isCustomId(id) || customs.some(c => c.id === id && !c.isDeleted);
+      const version = {
+        from: getTodayDateStr(),
+        morning: morning.filter(alive),
+        day: [...fixedDayStages, ...day.filter(id => !fixedDayStages.includes(id) && alive(id))],
+        evening: evening.filter(alive),
+      };
+      const history = routine.history.filter(v => v.from < version.from);
+      history.push(version);
+      saveRoutineData({ morning: version.morning, day: version.day, evening: version.evening, history, savedAt: new Date().toISOString() });
+    }
+
     function saveRoutineFromBuilder() {
-      saveRoutineData({ morning: builderState.morning, day: [...fixedDayStages], evening: builderState.evening, savedAt: new Date().toISOString() });
+      commitRoutine(builderState.morning, builderState.day, builderState.evening);
       builderState = null;
+      customForm = null;
       renderMyDay();
       window.scrollTo(0, 0);
       showToast('✓ השגרה שלכם נשמרה');
@@ -2653,7 +2911,12 @@
         case 'e-video':
           return videoBodyHtml(entry, routine);
         default:
-          return fiveListFields[id] ? fiveListBodyHtml(id, entry) : '';
+          if (fiveListFields[id]) return fiveListBodyHtml(id, entry);
+          if (isCustomId(id)) {
+            const mod = findModule(id);
+            return `${mod && mod.desc ? `<p>${escapeHtml(mod.desc)}</p>` : '<p class="muted">תרגול אישי שהוספתם לשגרה.</p>'}<div class="md-row">${doneButtonHtml(id, entry, '✓ עשיתי')}</div>`;
+          }
+          return '';
       }
     }
 
@@ -2802,10 +3065,14 @@
       document.getElementById('routineBuilder').hidden = true;
       document.getElementById('myDayScreen').hidden = false;
       const d = new Date();
-      document.getElementById('myDayDateLabel').textContent = d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const cycleInfo = typeof getActiveCycle === 'function' ? getActiveCycle() : null;
+      document.getElementById('myDayDateLabel').textContent = d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        + (cycleInfo ? ` · מחזור ${cycleInfo.cycleNumber}, יום ${cycleDayNumber(cycleInfo, myDayDate)} מתוך 21` : '');
       const emptyPart = '<p class="md-part-empty">לא נבחרו תרגולים לחלק הזה. אפשר להוסיף דרך ״עריכת השגרה שלי״.</p>';
       const morning = routine.morning.length ? `<div class="md-modules">${routine.morning.map(id => moduleHtml(id, entry, routine)).join('')}</div>` : emptyPart;
-      const day = fixedDayStages.map(id => dayStageHtml(id, entry)).join('');
+      const dayCustoms = routine.day.filter(id => !fixedDayStages.includes(id));
+      const day = fixedDayStages.map(id => dayStageHtml(id, entry)).join('')
+        + (dayCustoms.length ? `<div class="md-modules md-day-customs"><div class="md-sub">התרגולים האישיים שלי במהלך היום</div>${dayCustoms.map(id => moduleHtml(id, entry, routine)).join('')}</div>` : '');
       const evening = dailySummaryHtml(entry) + (routine.evening.length ? `<div class="md-modules">${routine.evening.map(id => moduleHtml(id, entry, routine)).join('')}</div>` : '');
       document.getElementById('myDayParts').innerHTML = `
         <section class="md-part morning" data-part="morning"><h3>☀️ שגרת הבוקר שלי</h3>${morning}</section>
@@ -3061,6 +3328,390 @@
       document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMyDayRollover(); });
     }
 
+    // ---------- "המסע שלי – 21 ימים של תרגול" ----------
+    // המחזורים נשמרים ב-dailyRewire-cycles. מצב כל יום מחושב מהיומן של אותו תאריך (מה שנשמר במסך "היום שלי")
+    // ולפי גרסת השגרה שהייתה בתוקף באותו יום — בלי לשמור את הנתונים פעמיים.
+    const cyclesKey = 'dailyRewire-cycles';
+    const CYCLE_LENGTH = 21;
+
+    function parseDateStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function shiftDateStr(dateStr, days) {
+      const d = parseDateStr(dateStr);
+      d.setDate(d.getDate() + days);
+      return formatDate(d);
+    }
+
+    function daysFromTo(fromStr, toStr) {
+      const a = parseDateStr(fromStr), b = parseDateStr(toStr);
+      return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+    }
+
+    function displayDate(dateStr, withYear) {
+      return parseDateStr(dateStr).toLocaleDateString('he-IL', withYear ? { day: 'numeric', month: 'numeric', year: 'numeric' } : { day: 'numeric', month: 'numeric' });
+    }
+
+    // רשימת המחזורים. מחזור שעבר את יום 21 מסומן אוטומטית כ"הושלם".
+    function getCycles() {
+      const raw = readJson(cyclesKey);
+      const cycles = (Array.isArray(raw) ? raw : []).filter(c => c && c.cycleId && /^\d{4}-\d{2}-\d{2}$/.test(c.startDate || ''));
+      const today = getTodayDateStr();
+      let changed = false;
+      cycles.forEach(c => {
+        if (!c.endDate) { c.endDate = shiftDateStr(c.startDate, CYCLE_LENGTH - 1); changed = true; }
+        if (c.status === 'active' && today > c.endDate) {
+          c.status = 'completed';
+          c.completedAt = new Date().toISOString();
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem(cyclesKey, JSON.stringify(cycles));
+      return cycles.sort((a, b) => a.cycleNumber - b.cycleNumber);
+    }
+
+    function getActiveCycle() {
+      return getCycles().find(c => c.status === 'active') || null;
+    }
+
+    function cycleDayNumber(cycle, dateStr) {
+      return Math.min(CYCLE_LENGTH, Math.max(1, daysFromTo(cycle.startDate, dateStr) + 1));
+    }
+
+    function startNewCycle() {
+      const cycles = getCycles();
+      if (cycles.some(c => c.status === 'active')) return null; // אין שני מחזורים פעילים במקביל
+      const today = getTodayDateStr();
+      const cycle = {
+        cycleId: 'cycle-' + Date.now().toString(36),
+        cycleNumber: cycles.reduce((max, c) => Math.max(max, Number(c.cycleNumber) || 0), 0) + 1,
+        startDate: today,
+        endDate: shiftDateStr(today, CYCLE_LENGTH - 1),
+        status: 'active',
+        createdAt: new Date().toISOString(),
+        completedAt: null,
+      };
+      cycles.push(cycle);
+      localStorage.setItem(cyclesKey, JSON.stringify(cycles));
+      return cycle;
+    }
+
+    const dayStageTitles = {
+      'd-identify': 'זיהוי מחשבות וקולות מחלישים',
+      'd-stop': 'עצירה',
+      'd-replace': 'החלפה',
+    };
+
+    // התרגולים של יום מסוים (לפי השגרה שהייתה בתוקף), ומה מהם בוצע.
+    // במהלך היום: זיהוי, עצירה והחלפה הם שלוש יחידות; החלפה נחשבת כשנעשה שימוש בכלי אחד או יותר.
+    function practiceForDate(dateStr, routine) {
+      const version = routineForDate(dateStr, routine);
+      const entry = getEntry(dateStr);
+      const titleOf = id => { const m = findModule(id); return m ? m.title : 'תרגול'; };
+      const simple = id => ({ id, title: titleOf(id), custom: isCustomId(id), done: isModuleDone(entry, id) });
+      const sections = { morning: [], day: [], evening: [] };
+      if (version) {
+        sections.morning = version.morning.map(simple);
+        sections.evening = version.evening.map(simple);
+        sections.day = version.day.map(id => {
+          if (id === 'd-identify') {
+            const count = identifyCount(entry);
+            return { id, title: dayStageTitles[id], count, done: count > 0, voices: voiceTallies(entry) };
+          }
+          if (id === 'd-stop') {
+            const count = countValue(entry, 'stopCount');
+            return { id, title: dayStageTitles[id], count, done: count > 0 };
+          }
+          if (id === 'd-replace') {
+            const tools = replaceTools.map(t => ({ id: t.id, title: t.title, count: countValue(entry, t.field) }));
+            return { id, title: dayStageTitles[id], tools, done: tools.some(t => t.count > 0) };
+          }
+          return simple(id);
+        });
+      }
+      const all = [...sections.morning, ...sections.day, ...sections.evening];
+      const done = all.filter(x => x.done).length;
+      let status;
+      if (dateStr > getTodayDateStr()) status = 'future';
+      else if (!done) status = 'none';
+      else if (done === all.length) status = 'full';
+      else status = 'partial';
+      return { dateStr, sections, total: all.length, done, status };
+    }
+
+    function cycleDays(cycle) {
+      const routine = getRoutine();
+      return Array.from({ length: CYCLE_LENGTH }, (_, i) => {
+        const dateStr = shiftDateStr(cycle.startDate, i);
+        return Object.assign({ dayNumber: i + 1 }, practiceForDate(dateStr, routine));
+      });
+    }
+
+    const dayStatusInfo = {
+      full: { label: 'כל השגרה תורגלה', icon: '★' },
+      partial: { label: 'תרגול חלקי', icon: '◐' },
+      none: { label: 'לא תועד תרגול', icon: '' },
+      future: { label: 'עוד לא הגיע', icon: '' },
+    };
+
+    let journeyCycleId = null;
+    let journeySelectedDate = null;
+
+    function showJourneyView() {
+      if (typeof draftTimer !== 'undefined' && draftTimer) saveDraftNow();
+      hideAllViews();
+      document.getElementById('journeyView').hidden = false;
+      journeyCycleId = null;
+      journeySelectedDate = null;
+      renderJourney();
+      window.scrollTo(0, 0);
+    }
+
+    function journeyBoardHtml(cycle, days) {
+      const today = getTodayDateStr();
+      return `<div class="j-board" role="list" aria-label="לוח 21 הימים">${days.map(d => {
+        const info = dayStatusInfo[d.status];
+        const selected = d.dateStr === journeySelectedDate;
+        return `<button type="button" role="listitem" class="j-tile ${d.status}${d.dateStr === today ? ' today' : ''}${selected ? ' selected' : ''}" data-act="j-day" data-date="${d.dateStr}"
+          aria-label="יום ${d.dayNumber}, ${displayDate(d.dateStr)}: ${info.label}"${d.status === 'future' ? ' aria-disabled="true"' : ''}>
+          <span class="j-num">${d.dayNumber}</span><span class="j-date">${displayDate(d.dateStr)}</span><span class="j-icon" aria-hidden="true">${info.icon}</span>
+        </button>`;
+      }).join('')}</div>
+      <div class="j-legend">
+        <span><i class="j-dot full"></i>כל השגרה תורגלה</span>
+        <span><i class="j-dot partial"></i>תרגול חלקי</span>
+        <span><i class="j-dot none"></i>לא תועד</span>
+        <span><i class="j-dot future"></i>עוד לא הגיע</span>
+      </div>`;
+    }
+
+    function journeyItemHtml(item) {
+      const status = text => `<span class="j-stat${item.done ? ' done' : ''}">${text}</span>`;
+      if (item.tools) {
+        return `<li><div class="j-item-row"><span>${escapeHtml(item.title)}</span>${status(item.done ? '✓ בוצע' : 'לא תועד')}</div>
+          <ul class="j-tools">${item.tools.map(t => `<li><span>${escapeHtml(t.title)}</span><span class="j-stat${t.count ? ' done' : ''}">${t.count ? timesText(t.count) : 'לא תועד'}</span></li>`).join('')}</ul></li>`;
+      }
+      if (typeof item.count === 'number') {
+        const voices = item.voices ? Object.keys(item.voices).map(v => item.voices[v] > 1 ? `${v} (${item.voices[v]})` : v).join(', ') : '';
+        return `<li><div class="j-item-row"><span>${escapeHtml(item.title)}</span>${status(item.count ? timesText(item.count) : 'לא תועד')}</div>${voices ? `<div class="j-voices">הקולות שזוהו: ${escapeHtml(voices)}</div>` : ''}</li>`;
+      }
+      return `<li><div class="j-item-row"><span>${escapeHtml(item.title)}${item.custom ? ' <em class="b-tag">אישי</em>' : ''}</span>${status(item.done ? '✓ בוצע' : 'לא תועד')}</div></li>`;
+    }
+
+    function journeyDayDetailHtml(day) {
+      if (!day) return '';
+      const head = `<div class="j-detail-head"><h3>יום ${day.dayNumber} – פירוט התרגול</h3><span class="muted">${parseDateStr(day.dateStr).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>`;
+      if (day.status === 'future') {
+        return `<div class="j-detail" id="journeyDetail">${head}<p class="muted">היום הזה עוד לא הגיע. כשיגיע, התרגול שתסמנו במסך ״היום שלי״ יופיע כאן אוטומטית.</p></div>`;
+      }
+      if (!day.total) {
+        return `<div class="j-detail" id="journeyDetail">${head}<p class="muted">באותו יום עוד לא הייתה שגרה אישית שמורה.</p></div>`;
+      }
+      const titles = { morning: 'תרגול בוקר', day: 'במהלך היום', evening: 'תרגול ערב' };
+      const sections = Object.keys(titles).filter(k => day.sections[k].length).map(k => `<div class="j-section"><h4>${titles[k]}</h4><ul class="j-items">${day.sections[k].map(journeyItemHtml).join('')}</ul></div>`).join('');
+      const note = day.status === 'none' ? '<p class="muted">ביום הזה לא תועד תרגול — וזה בסדר. גם ימים כאלה הם חלק מהמסע.</p>' : '';
+      return `<div class="j-detail" id="journeyDetail">${head}${note}${sections}</div>`;
+    }
+
+    function cycleSummary(days) {
+      const past = days.filter(d => d.status !== 'future');
+      const practiced = past.filter(d => d.done > 0).length;
+      const full = past.filter(d => d.status === 'full').length;
+      const partial = past.filter(d => d.status === 'partial').length;
+      const tools = replaceTools.map(t => ({ title: t.title, count: 0 }));
+      let identify = 0, stop = 0;
+      const freq = {};
+      past.forEach(d => {
+        Object.values(d.sections).forEach(list => list.forEach(item => {
+          if (item.id === 'd-identify') identify += item.count;
+          if (item.id === 'd-stop') stop += item.count;
+          if (item.tools) item.tools.forEach((t, i) => { tools[i].count += t.count; });
+          if (item.done) {
+            freq[item.id] = freq[item.id] || { title: item.title, custom: item.custom, days: 0 };
+            freq[item.id].days++;
+          }
+        }));
+      });
+      const ranked = Object.values(freq).sort((a, b) => b.days - a.days);
+      return { practiced, full, partial, tools, identify, stop, top: ranked.filter(x => !x.custom).slice(0, 3), customs: ranked.filter(x => x.custom) };
+    }
+
+    function daysText(n) {
+      return n === 1 ? 'יום אחד' : n === 2 ? 'יומיים' : `${n} ימים`;
+    }
+
+    function cycleSummaryHtml(cycle, days) {
+      const s = cycleSummary(days);
+      const lines = [];
+      if (s.practiced) lines.push(`<li><strong>${daysText(s.practiced)}</strong> שבהם תרגלתי לפחות תרגול אחד</li>`);
+      if (s.full) lines.push(`<li><strong>${daysText(s.full)}</strong> שבהם תרגלתי את כל השגרה האישית שלי</li>`);
+      if (s.partial) lines.push(`<li><strong>${daysText(s.partial)}</strong> של תרגול חלקי — גם הם צעדים בדרך</li>`);
+      const toolLines = s.tools.filter(t => t.count).map(t => `<li>${escapeHtml(t.title)} — ${timesText(t.count)}</li>`).join('');
+      const rewiring = [];
+      if (s.identify) rewiring.push(`זיהיתי מחשבות וקולות מחלישים ${timesText(s.identify)}`);
+      if (s.stop) rewiring.push(`עצרתי את התגובה האוטומטית ${timesText(s.stop)}`);
+      return `<div class="j-summary">
+        <h3>סיימתי 21 ימים של תרגול! 🌟</h3>
+        <p>מחזור ${cycle.cycleNumber} · ${displayDate(cycle.startDate, true)} – ${displayDate(cycle.endDate, true)}</p>
+        <p class="j-summary-msg">עצם ההשתתפות בתהליך וההתמדה בו הם הדבר החשוב. כל תרגול הוא צעד בדרך, וגם ימים שבהם לא תרגלתי הם חלק מהמסע שלי.</p>
+        ${lines.length ? `<ul class="j-sum-list">${lines.join('')}</ul>` : ''}
+        ${rewiring.length ? `<h4>מעגל החיווט מחדש</h4><ul class="j-sum-list">${rewiring.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+        ${toolLines ? `<h4>כלי ההחלפה שבהם השתמשתי</h4><ul class="j-sum-list">${toolLines}</ul>` : ''}
+        ${s.top.length ? `<h4>התרגולים שליוו אותי הכי הרבה</h4><ul class="j-sum-list">${s.top.map(t => `<li>${escapeHtml(t.title)} — ${daysText(t.days)}</li>`).join('')}</ul>` : ''}
+        ${s.customs.length ? `<h4>התרגולים האישיים שלי</h4><ul class="j-sum-list">${s.customs.map(t => `<li>${escapeHtml(t.title)} — ${daysText(t.days)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    }
+
+    function journeyHistoryHtml(cycles, shownId) {
+      const others = cycles.filter(c => c.cycleId !== shownId);
+      if (!others.length) return '';
+      return `<details class="j-history"${journeyCycleId ? ' open' : ''}>
+        <summary>המחזורים שלי (${cycles.length})</summary>
+        <ul>${[...cycles].reverse().map(c => `<li><button type="button" class="j-history-btn${c.cycleId === shownId ? ' current' : ''}" data-act="j-cycle" data-cycle="${c.cycleId}">
+          <strong>מחזור ${c.cycleNumber}</strong> · ${displayDate(c.startDate, true)} – ${displayDate(c.endDate, true)} · ${c.status === 'active' ? 'פעיל' : 'הושלם'}${c.cycleId === shownId ? ' (מוצג)' : ''}
+        </button></li>`).join('')}</ul>
+      </details>`;
+    }
+
+    function renderJourney() {
+      renderJourney.lastDate = getTodayDateStr();
+      const container = document.getElementById('journeyContent');
+      const cycles = getCycles();
+      const active = cycles.find(c => c.status === 'active');
+      const routine = getRoutine();
+      if (!cycles.length) {
+        container.innerHTML = `<div class="j-intro">
+          <div class="j-intro-icon" aria-hidden="true">🌱</div>
+          <h2>מתחילים את המסע שלי – 21 ימים</h2>
+          <p>במשך 21 הימים הקרובים נתרגל את השגרה האישית שבניתי לעצמי. בכל יום אוכל לראות אילו תרגולים ביצעתי ואיך נראית הדרך שלי.</p>
+          ${routine.savedAt ? '' : '<p class="muted">עוד לא נבנתה שגרה אישית. כדאי לבנות אותה קודם במסך ״היום שלי״ — אפשר גם להתחיל עכשיו ולבנות אחר כך.</p>'}
+          <div class="md-row" style="justify-content:center">
+            <button type="button" class="button-yellow j-big" data-act="j-start">מתחילים את המסע</button>
+            ${routine.savedAt ? '' : '<button type="button" class="button-light" data-act="j-build">לבניית השגרה שלי</button>'}
+          </div>
+        </div>`;
+        return;
+      }
+      const cycle = cycles.find(c => c.cycleId === journeyCycleId) || active || cycles[cycles.length - 1];
+      const days = cycleDays(cycle);
+      const today = getTodayDateStr();
+      if (!journeySelectedDate || journeySelectedDate < cycle.startDate || journeySelectedDate > cycle.endDate) {
+        journeySelectedDate = cycle.status === 'active' ? today : null;
+      }
+      const isActive = cycle.status === 'active';
+      const dayNow = isActive ? cycleDayNumber(cycle, today) : CYCLE_LENGTH;
+      const practicedDays = days.filter(d => d.status !== 'future' && d.done > 0).length;
+      const strip = days.map(d => `<span class="j-seg ${d.status}" title="יום ${d.dayNumber}"></span>`).join('');
+      const selected = days.find(d => d.dateStr === journeySelectedDate);
+      const viewingPast = active && cycle.cycleId !== active.cycleId;
+      container.innerHTML = `
+        <div class="j-header">
+          <h2>המסע שלי – 21 ימים של תרגול</h2>
+          <p class="md-intro">כל יום של תרגול הוא עוד צעד בדרך לשינוי. כאן אפשר לראות את הדרך שעשיתי.</p>
+        </div>
+        ${viewingPast ? `<div class="j-viewing">מוצג מחזור קודם. <button type="button" class="button-link" data-act="j-cycle" data-cycle="${active.cycleId}">חזרה למחזור הנוכחי</button></div>` : ''}
+        <div class="j-snapshot">
+          <div class="j-snap-title">מחזור ${cycle.cycleNumber} – ${isActive ? `יום ${dayNow} מתוך 21` : 'הושלם'}</div>
+          <div class="j-snap-facts">
+            <span>התחלה: <strong>${displayDate(cycle.startDate, true)}</strong></span>
+            <span>סיום ${isActive ? 'מתוכנן' : ''}: <strong>${displayDate(cycle.endDate, true)}</strong></span>
+            ${practicedDays ? `<span>ימים עם תרגול מתועד: <strong>${practicedDays}</strong></span>` : ''}
+          </div>
+          <div class="j-strip" aria-hidden="true">${strip}</div>
+          ${isActive ? '<div class="j-snap-note">יום שבו לא תרגלתי לא מאפס את המסע — הוא פשוט חלק ממנו.</div>' : ''}
+        </div>
+        ${!isActive ? cycleSummaryHtml(cycle, days) : ''}
+        ${!isActive && !active ? '<div class="md-row" style="justify-content:center;margin:16px 0"><button type="button" class="button-yellow j-big" data-act="j-start">מתחילים מחזור חדש של 21 ימים</button></div>' : ''}
+        <h3 class="j-board-title">לוח 21 הימים</h3>
+        <p class="muted" style="margin-top:0">לחצו על יום כדי לראות את פירוט התרגול שלו.</p>
+        ${journeyBoardHtml(cycle, days)}
+        ${journeyDayDetailHtml(selected)}
+        ${journeyHistoryHtml(cycles, cycle.cycleId)}
+        <div class="md-row" style="margin-top:18px"><button type="button" class="button-blue" data-act="j-myday">לתרגול של היום ←</button></div>`;
+    }
+
+    function onJourneyClick(e) {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      switch (btn.dataset.act) {
+        case 'j-start': {
+          const cycle = startNewCycle();
+          if (cycle) {
+            journeyCycleId = null;
+            journeySelectedDate = null;
+            showToast(`✓ מחזור ${cycle.cycleNumber} התחיל — יום 1 מתוך 21`);
+          }
+          renderJourney();
+          window.scrollTo(0, 0);
+          renderDashboardProgress();
+          return;
+        }
+        case 'j-day':
+          journeySelectedDate = btn.dataset.date;
+          renderJourney();
+          { const detail = document.getElementById('journeyDetail'); if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+          return;
+        case 'j-cycle':
+          journeyCycleId = btn.dataset.cycle;
+          journeySelectedDate = null;
+          renderJourney();
+          window.scrollTo(0, 0);
+          return;
+        case 'j-myday':
+          showMyDayView();
+          return;
+        case 'j-build':
+          showMyDayView();
+          return;
+        default:
+      }
+    }
+
+    // כרטיס המסע בדאשבורד + התג בכותרת (במקום מונה הרצף)
+    function renderJourneyCard() {
+      const title = document.getElementById('journeyCardTitle');
+      const sub = document.getElementById('journeyCardSub');
+      const stripEl = document.getElementById('journeyCardStrip');
+      const badge = document.getElementById('streakCount');
+      if (!title) return;
+      const cycles = getCycles();
+      const active = cycles.find(c => c.status === 'active');
+      const last = cycles[cycles.length - 1];
+      if (active) {
+        const days = cycleDays(active);
+        const dayNow = cycleDayNumber(active, getTodayDateStr());
+        title.textContent = `מחזור ${active.cycleNumber} – יום ${dayNow} מתוך 21`;
+        const practiced = days.filter(d => d.status !== 'future' && d.done > 0).length;
+        sub.textContent = practiced ? `תרגלתי עד עכשיו ב-${daysText(practiced)}. כל יום הוא צעד בדרך.` : 'כל יום של תרגול הוא עוד צעד בדרך לשינוי.';
+        stripEl.innerHTML = days.map(d => `<span class="j-seg ${d.status}"></span>`).join('');
+        if (badge) badge.textContent = `מחזור ${active.cycleNumber} · יום ${dayNow} מתוך 21`;
+      } else if (last) {
+        title.textContent = `מחזור ${last.cycleNumber} הושלם 🌟`;
+        sub.textContent = 'אפשר לראות את הסיכום ולהתחיל מחזור חדש.';
+        stripEl.innerHTML = cycleDays(last).map(d => `<span class="j-seg ${d.status}"></span>`).join('');
+        if (badge) badge.textContent = `מחזור ${last.cycleNumber} הושלם`;
+      } else {
+        title.textContent = 'מתחילים את המסע שלי';
+        sub.textContent = '21 ימים של תרגול השגרה האישית שלכם.';
+        stripEl.innerHTML = '';
+        if (badge) badge.textContent = 'המסע מחכה לכם';
+      }
+    }
+
+    function setupJourney() {
+      document.getElementById('journeyContent').addEventListener('click', onJourneyClick);
+      document.getElementById('backFromJourneyBtn').addEventListener('click', showDashboard);
+      const card = document.getElementById('openJourneyBtn');
+      card.addEventListener('click', showJourneyView);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showJourneyView(); } });
+      // מעבר ליום חדש כשהמסך פתוח
+      setInterval(() => {
+        if (!document.getElementById('journeyView').hidden && renderJourney.lastDate !== getTodayDateStr()) renderJourney();
+      }, 60 * 1000);
+    }
+
     // ---------- התקנה כאפליקציה (PWA) ----------
     let deferredInstallPrompt = null;
     const installDismissKey = 'dailyRewire-install-dismissed';
@@ -3119,6 +3770,7 @@
     function showDashboard() {
       if (typeof draftTimer !== 'undefined' && draftTimer) saveDraftNow();
       document.getElementById('myDayView').hidden = true;
+      document.getElementById('journeyView').hidden = true;
       document.getElementById('trendsView').hidden = true;
       document.getElementById('dailyView').hidden = true;
       document.getElementById('weeklyView').hidden = true;
@@ -3130,6 +3782,7 @@
 
     function showWeeklyView() {
       document.getElementById('myDayView').hidden = true;
+      document.getElementById('journeyView').hidden = true;
       document.getElementById('trendsView').hidden = true;
       document.getElementById('dashboard').hidden = true;
       document.getElementById('dailyView').hidden = true;
@@ -3142,6 +3795,7 @@
 
     function showMonthlyView() {
       document.getElementById('myDayView').hidden = true;
+      document.getElementById('journeyView').hidden = true;
       document.getElementById('trendsView').hidden = true;
       document.getElementById('dashboard').hidden = true;
       document.getElementById('dailyView').hidden = true;
@@ -3154,6 +3808,7 @@
 
     function showYearlyView() {
       document.getElementById('myDayView').hidden = true;
+      document.getElementById('journeyView').hidden = true;
       document.getElementById('trendsView').hidden = true;
       document.getElementById('dashboard').hidden = true;
       document.getElementById('dailyView').hidden = true;
