@@ -277,6 +277,11 @@
     .md-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
     .md-saved{color:var(--success);font-weight:700;font-size:.92rem}
     .md-done-btn.done{background:#e8f5ee;color:var(--success);box-shadow:none;border:1px solid #b9dcc8}
+    .md-choices{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .md-choice{text-align:start;padding:12px 14px;border-radius:12px;border:1px solid var(--blue-400);background:#fff;color:var(--navy-900);font-weight:700;cursor:pointer}
+    .md-choice.chosen{background:#e8f5ee;border-color:#b9dcc8;color:var(--success)}
+    .b-card.fixed{background:#fff}
+    .fixed-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy-700);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
     .md-five{display:flex;flex-direction:column;gap:8px;margin-top:10px}
     .md-five label{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
     .md-five .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-200);color:var(--navy-700);display:flex;align-items:center;justify-content:center;font-weight:800}
@@ -2142,6 +2147,12 @@
     // רשימת הקולות של "באר הפחד"
     const fearWellVoices = ['בושה', 'אשמה', 'ריצוי', 'היעדר גבולות', 'פרפקציוניזם', 'חרדת נטישה', 'דימוי עצמי נמוך'];
 
+    const selfLoveExercises = [
+      'להזכיר לעצמי משהו שאני אוהב/ת בעצמי',
+      'להביט במראה ולומר לעצמי משהו טוב',
+      'לתת חיבוק לעצמי',
+    ];
+
     const mantraPrinciples = [
       ['חיובית', 'מתמקדת במה שרוצים ליצור ולא במה שרוצים להפסיק.'],
       ['מדויקת וקונקרטית', 'מתארת באופן ברור מה רוצים.'],
@@ -2161,6 +2172,7 @@
     const routineModules = {
       morning: [
         { id: 'm-gratitude', icon: '🙏', title: 'אמירת תודה כללית', desc: 'אמירת תודה בעל פה על החיים.' },
+        { id: 'm-selflove', icon: '🤍', title: 'תרגול אהבה עצמית', desc: 'בחירת תרגיל קטן של אהבה וחמלה כלפי עצמי.' },
         { id: 'm-mantras', icon: '✨', title: 'מנטרות יצירת מציאות', desc: 'אמירת המנטרות האישיות שלכם בלשון הווה.' },
         { id: 'm-anchor', icon: '⚓', title: 'משפט עוגן יומי', desc: 'משפט שילווה אתכם לאורך היום ויופיע בדאשבורד.' },
         { id: 'm-movement', icon: '🤸', title: 'תרגול תנועה קצר', desc: 'כמה דקות של תנועה לפתיחת היום.' },
@@ -2183,7 +2195,7 @@
 
     const routineParts = [
       { key: 'morning', title: 'שגרת הבוקר שלי', note: '' },
-      { key: 'day', title: 'התרגולים שלי במהלך היום', note: 'שלושת שלבי החיווט מחדש: זיהוי ← עצירה ← החלפה.' },
+      { key: 'day', title: 'התרגולים שלי במהלך היום', note: 'החלק הזה קבוע ומופיע תמיד במלואו, בסדר של שלושת שלבי החיווט מחדש: זיהוי ← עצירה ← החלפה (עם ארבעת כלי ההחלפה).', fixed: true },
       { key: 'evening', title: 'שגרת הערב שלי', note: 'הסיכום היומי האוטומטי יופיע תמיד בראש אזור הערב — אין צורך להוסיף אותו.' },
     ];
 
@@ -2192,6 +2204,9 @@
     const fiveListFields = { 'e-proud': 'proudOf', 'e-good': 'goodThings', 'e-grateful': 'gratefulFor' };
     // שדות שנשמרים מיד (מהמסך "היום שלי" או ממשפט העוגן) — גוברים על טיוטה ישנה של היומן המפורט
     const instantEntryFields = ['triggerCount', 'identitySuccessCount', 'gratitudeSaid', 'mantraSaid', 'mantraToday', 'anchor', 'anchorOtherText'];
+
+    // שלבי "במהלך היום" קבועים: תמיד שלושתם, ותמיד בסדר הזה
+    const fixedDayStages = ['d-identify', 'd-stop', 'd-replace'];
 
     function findModule(id) {
       for (const part of Object.keys(routineModules)) {
@@ -2225,7 +2240,7 @@
       return {
         version: 1,
         morning: valid('morning'),
-        day: valid('day'),
+        day: [...fixedDayStages],
         evening: valid('evening'),
         mantras: Array.isArray(r.mantras) ? r.mantras.filter(s => typeof s === 'string' && s.trim()) : [],
         futureVideoUrl: typeof r.futureVideoUrl === 'string' ? r.futureVideoUrl : '',
@@ -2301,7 +2316,7 @@
     // ---------- מצב א': בניית השגרה ----------
     function openRoutineBuilder() {
       const routine = getRoutine();
-      builderState = { morning: [...routine.morning], day: [...routine.day], evening: [...routine.evening] };
+      builderState = { morning: [...routine.morning], day: [...fixedDayStages], evening: [...routine.evening] };
       document.getElementById('myDayScreen').hidden = true;
       document.getElementById('routineBuilder').hidden = false;
       document.getElementById('cancelRoutineEditBtn').hidden = !routine.savedAt;
@@ -2326,6 +2341,19 @@
     function renderBuilder() {
       const container = document.getElementById('builderParts');
       container.innerHTML = routineParts.map(part => {
+        if (part.fixed) {
+          return `<section class="builder-part" data-part="${part.key}">
+            <h3>${part.title}</h3>
+            <p class="part-note">${part.note}</p>
+            <div class="routine-zone" data-part="${part.key}">
+              <div class="zone-label">השגרה שלי · קבוע</div>
+              <div class="zone-items">${fixedDayStages.map((id, i) => {
+                const mod = findModule(id);
+                return `<div class="b-card fixed" data-id="${id}" data-from="fixed"><span class="fixed-num">${i + 1}</span><span class="b-icon" aria-hidden="true">${mod.icon}</span><div class="b-text"><strong>${escapeHtml(mod.title)}</strong><span>${escapeHtml(mod.desc)}</span></div></div>`;
+              }).join('')}</div>
+            </div>
+          </section>`;
+        }
         const chosen = builderState[part.key];
         const pool = routineModules[part.key].filter(m => !chosen.includes(m.id));
         const chosenHtml = chosen.length
@@ -2388,7 +2416,7 @@
 
     function onBuilderPointerDown(e) {
       const card = e.target.closest('.b-card');
-      if (!card || e.target.closest('button')) return;
+      if (!card || card.dataset.from === 'fixed' || e.target.closest('button')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const onHandle = !!e.target.closest('.drag-handle');
       if (e.pointerType !== 'mouse' && !onHandle) return;
@@ -2500,7 +2528,7 @@
     }
 
     function saveRoutineFromBuilder() {
-      saveRoutineData({ morning: builderState.morning, day: builderState.day, evening: builderState.evening, savedAt: new Date().toISOString() });
+      saveRoutineData({ morning: builderState.morning, day: [...fixedDayStages], evening: builderState.evening, savedAt: new Date().toISOString() });
       builderState = null;
       renderMyDay();
       window.scrollTo(0, 0);
@@ -2512,6 +2540,7 @@
       if (moduleDoneFields[id]) return !!entry[moduleDoneFields[id]];
       if (fiveListFields[id]) return Array.isArray(entry[fiveListFields[id]]) && entry[fiveListFields[id]].some(s => s && s.trim());
       if (id === 'm-anchor') return !!getAnchorText(entry);
+      if (id === 'm-selflove') return !!entry.selfLoveExercise;
       return !!(entry.practiceDone && entry.practiceDone[id]);
     }
 
@@ -2603,6 +2632,13 @@
       switch (id) {
         case 'm-gratitude':
           return `<p>קחו רגע ואמרו בקול או בלב תודה על החיים — על דברים גדולים או קטנים, על מה שיש עכשיו.</p><div class="md-row">${doneButtonHtml(id, entry, '✓ אמרתי תודה')}</div>`;
+        case 'm-selflove':
+          return `<p>בחרו תרגיל אחד שמתאים לכם היום, עשו אותו, וסמנו אותו כאן:</p>
+            <div class="md-choices">${selfLoveExercises.map(x => {
+              const chosen = entry.selfLoveExercise === x;
+              return `<button type="button" class="md-choice${chosen ? ' chosen' : ''}" data-act="selflove" data-value="${escapeHtml(x)}" aria-pressed="${chosen}">${chosen ? '✓ ' : ''}${escapeHtml(x)}</button>`;
+            }).join('')}</div>
+            ${entry.selfLoveExercise ? '<p class="muted">לחיצה נוספת על התרגיל המסומן מבטלת את הסימון.</p>' : ''}`;
         case 'm-mantras':
         case 'e-mantras':
           return mantrasBodyHtml(id, entry, routine);
@@ -2769,7 +2805,7 @@
       document.getElementById('myDayDateLabel').textContent = d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const emptyPart = '<p class="md-part-empty">לא נבחרו תרגולים לחלק הזה. אפשר להוסיף דרך ״עריכת השגרה שלי״.</p>';
       const morning = routine.morning.length ? `<div class="md-modules">${routine.morning.map(id => moduleHtml(id, entry, routine)).join('')}</div>` : emptyPart;
-      const day = routine.day.length ? routine.day.map(id => dayStageHtml(id, entry)).join('') : emptyPart;
+      const day = fixedDayStages.map(id => dayStageHtml(id, entry)).join('');
       const evening = dailySummaryHtml(entry) + (routine.evening.length ? `<div class="md-modules">${routine.evening.map(id => moduleHtml(id, entry, routine)).join('')}</div>` : '');
       document.getElementById('myDayParts').innerHTML = `
         <section class="md-part morning" data-part="morning"><h3>☀️ שגרת הבוקר שלי</h3>${morning}</section>
@@ -2804,6 +2840,9 @@
           break;
         case 'undone':
           setModuleDone(moduleId, false);
+          break;
+        case 'selflove':
+          patchEntry(myDayDate, { selfLoveExercise: entry.selfLoveExercise === btn.dataset.value ? '' : btn.dataset.value });
           break;
         case 'identify-quick':
           patchEntry(myDayDate, { triggerCount: identifyCount(entry) + 1 });
