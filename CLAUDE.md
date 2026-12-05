@@ -27,10 +27,16 @@ All keys start with `dailyRewire-`. Never rename or restructure existing keys/fi
 - `dailyRewire-draft-YYYY-MM-DD` – unsaved form draft; not counted anywhere. Removed on "שמור יומי".
 - `dailyRewire-weekly-reflection-<Sunday date>`, `dailyRewire-monthly-reflection-YYYY-MM`, `dailyRewire-yearly-reflection-YYYY` – reflections. Legacy single keys `dailyRewire-monthly-reflection` / `dailyRewire-yearly-reflection` are still read as fallback.
 - Settings: `dailyRewire-weekly-reminder-*`, `dailyRewire-last-backup`, `dailyRewire-install-dismissed`.
+- `dailyRewire-routine` – the "היום שלי" routine: current `morning`/`day`/`evening` module ids (day always starts with the fixed `d-identify`, `d-stop`, `d-replace`), `mantras`, `futureVideoUrl`, and `history` = routine versions `{ from: 'YYYY-MM-DD', morning, day, evening }`. Past days are evaluated with the version in effect on that date (`routineForDate`); never recompute history from the current routine.
+- `dailyRewire-custom-exercises` – personal exercises `{ id: 'c-…', name, description, timeSection, createdAt, updatedAt, isDeleted }`. Delete = `isDeleted: true` (keep the record so history still shows its name).
+- `dailyRewire-cycles` – 21-day cycles `{ cycleId, cycleNumber, startDate, endDate, status: 'active'|'completed', createdAt, completedAt }`. Only one active cycle; a cycle becomes completed once today > endDate.
+- Practice data from "היום שלי" lives in the daily entry (saved instantly): counters `triggerCount`, `stopCount`, `identitySuccessCount`, `futureSelfCount`, `gratitudeThoughtCount`, `regulationCount`, `identifiedVoices`, `practiceNotes`; done marks `gratitudeSaid`, `mantraSaid`, `mantraToday`, `selfLoveExercise`, `practiceDone[moduleId]`; lists `proudOf`, `goodThings`, `gratefulFor`. The 21-day board is computed from these — don't store completion twice.
+- Day status in the journey: morning/evening modules and custom exercises count one each; during the day, identify, stop and replace count one each (replace = any of the 4 tools > 0).
 - Backup file format: `{ app: 'hsp-rewire-daily', version: 1, exportedAt, data: { key: rawString } }`. Restore merges (overwrites same keys, keeps the rest). Keep restore compatible with existing backup files.
 
 ## Conventions
 
 - Periods are calendar-based: week Sunday–Saturday, real month length, calendar year (`getCalendarPeriod`). The "daily trends" view uses rolling 14/30/90 days.
 - Dates are local `YYYY-MM-DD` via `formatDate()`; don't use `toISOString()` for dates (UTC shifts the day in Israel).
-- There is leftover unused code for 21/42/63-day summaries (no matching HTML). Harmless; remove only if asked.
+- There is leftover unused code for 21/42/63-day summaries (no matching HTML) — unrelated to the new 21-day journey. Harmless; remove only if asked.
+- The old weekly/monthly/yearly/trends screens are kept under "ארכיון" on the dashboard (they hold old reflections); the main tracking screen is "המסע שלי – 21 ימים" (`#journeyView`).
