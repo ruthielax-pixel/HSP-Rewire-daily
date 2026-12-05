@@ -2839,10 +2839,10 @@
       }
       const list = routine.mantras.length
         ? `<p>אמרו את המנטרות בקול או בלב, לאט, ותנו להן להרגיש אמיתיות עכשיו:</p><ul class="md-mantra-list">${routine.mantras.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>`
-        : '<p>עדיין לא נכתבו מנטרות. אפשר לכתוב אותן עכשיו — הן יישמרו ויופיעו כאן בכל יום, בבוקר ובערב.</p>';
+        : '<p>אפשר לומר את המנטרות שלכם בעל פה ולסמן שעשיתם — גם בלי לכתוב אותן. מי שרוצה יכול לכתוב אותן כאן, והן יופיעו בכל יום, בבוקר ובערב.</p>';
       return `${guide}${list}
         <div class="md-row">
-          ${routine.mantras.length ? doneButtonHtml(id, entry, '✓ אמרתי את המנטרות') : ''}
+          ${doneButtonHtml(id, entry, '✓ אמרתי את המנטרות')}
           <button type="button" class="button-light" data-act="mantra-edit" data-module="${id}">${routine.mantras.length ? '✎ עריכת המנטרות' : '＋ כתיבת מנטרות'}</button>
         </div>`;
     }
