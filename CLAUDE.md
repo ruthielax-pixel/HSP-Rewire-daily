@@ -39,4 +39,6 @@ All keys start with `dailyRewire-`. Never rename or restructure existing keys/fi
 - Periods are calendar-based: week Sunday–Saturday, real month length, calendar year (`getCalendarPeriod`). The "daily trends" view uses rolling 14/30/90 days.
 - Dates are local `YYYY-MM-DD` via `formatDate()`; don't use `toISOString()` for dates (UTC shifts the day in Israel).
 - There is leftover unused code for 21/42/63-day summaries (no matching HTML) — unrelated to the new 21-day journey. Harmless; remove only if asked.
-- The old weekly/monthly/yearly/trends screens are kept under "ארכיון" on the dashboard (they hold old reflections); the main tracking screen is "המסע שלי – 21 ימים" (`#journeyView`).
+- The main tracking screen is "המסע שלי – 21 ימים" (`#journeyView`). The old weekly/monthly/yearly/trends screens, the detailed journal (`#dailyView`) and the dashboard anchor card are no longer reachable from the UI (their markup is kept hidden so old code keeps working); their stored data is untouched and still in backups.
+- Removed modules stay in `routineModules` with `retired: true` (e.g. `m-anchor`) so past days still display correctly; they are not offered in the builder and are dropped from the saved routine as a new version from today (`removeRetiredModulesFromRoutine`).
+- In "היום שלי", identify and stop have only +/− counters (no voice picker, no word notes); the 4 replacement tools keep optional word notes.

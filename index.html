@@ -444,12 +444,6 @@
       </div>
     </div>
 
-    <div class="anchor-card" id="anchorCard">
-      <span class="anchor-label" id="anchorCardLabel">המשפט העוגן שלי להיום</span>
-      <span class="anchor-text" id="anchorCardText"></span>
-      <div class="anchor-sub" id="anchorCardSub"></div>
-      <div class="anchor-actions" id="anchorCardActions"></div>
-    </div>
     <div class="highlight" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
       <div><strong>היום שלי</strong><div class="muted">שגרת התרגול האישית שלכם — בוקר, במהלך היום וערב.</div></div>
       <button id="openDailyBtn" type="button" class="button-yellow">לתרגול של היום</button>
@@ -470,7 +464,8 @@
         <span id="backupStatus" style="font-weight:700"></span>
       </div>
     </div>
-    <details class="archive-box">
+    <!-- המעקב הקודם הוסר מהמסך; הרכיבים נשארים מוסתרים כדי שהקוד הישן ימשיך לעבוד, והנתונים לא נמחקו -->
+    <details class="archive-box" hidden>
       <summary>ארכיון: המעקב הקודם (שבועי, חודשי, שנתי ומגמות)</summary>
       <div class="muted" style="margin-top:6px">המסכים הקודמים, כולל הרפלקציות שנכתבו בהם. הם נשמרים כאן לעיון ולא נמחקו.</div>
       <div class="dashboard-grid">
@@ -638,7 +633,7 @@
       </div>
       <p class="md-intro">זו סביבת התרגול האישית שלכם. אין כאן רשימת חובות — בחרו את מה שמתאים לכם היום, בקצב שלכם.</p>
       <div id="myDayParts"></div>
-      <div class="md-journal-link">
+      <div class="md-journal-link" hidden>
         <div><strong>יומן מפורט (רשות)</strong><div class="muted">דירוגים, טריגרים ושאלות רפלקציה נוספות — למי שרוצה להעמיק.</div></div>
         <button id="openDetailedJournalBtn" type="button" class="button-yellow">לפתיחת היומן המפורט</button>
       </div>
@@ -2276,7 +2271,7 @@
         { id: 'm-gratitude', icon: '🙏', title: 'אמירת תודה כללית', desc: 'אמירת תודה בעל פה על החיים.' },
         { id: 'm-selflove', icon: '🤍', title: 'תרגול אהבה עצמית', desc: 'בחירת תרגיל קטן של אהבה וחמלה כלפי עצמי.' },
         { id: 'm-mantras', icon: '✨', title: 'מנטרות יצירת מציאות', desc: 'אמירת המנטרות האישיות שלכם בלשון הווה.' },
-        { id: 'm-anchor', icon: '⚓', title: 'משפט עוגן יומי', desc: 'משפט שילווה אתכם לאורך היום ויופיע בדאשבורד.' },
+        { id: 'm-anchor', icon: '⚓', title: 'משפט עוגן יומי', desc: 'משפט שילווה אתכם לאורך היום.', retired: true }, // הוסר מהמאגר; נשאר כדי שימים קודמים יוצגו נכון
         { id: 'm-movement', icon: '🤸', title: 'תרגול תנועה קצר', desc: 'כמה דקות של תנועה לפתיחת היום.' },
         { id: 'm-meditation', icon: '🌅', title: 'מדיטציית בוקר', desc: 'רגע של שקט ונשימה בתחילת היום.' },
       ],
@@ -2365,7 +2360,7 @@
     function normalizeRoutine(raw) {
       const r = raw && typeof raw === 'object' ? raw : {};
       const customs = getCustomExercises();
-      const isValid = (part, id) => routineModules[part].some(m => m.id === id)
+      const isValid = (part, id) => routineModules[part].some(m => m.id === id && !m.retired)
         || customs.some(c => c.id === id && !c.isDeleted && c.timeSection === part);
       const valid = part => (Array.isArray(r[part]) ? r[part] : [])
         .filter((id, i, arr) => isValid(part, id) && arr.indexOf(id) === i);
@@ -2524,7 +2519,7 @@
       const container = document.getElementById('builderParts');
       container.innerHTML = routineParts.map(part => {
         const chosen = builderState[part.key];
-        const pool = [...routineModules[part.key].filter(m => !fixedDayStages.includes(m.id)), ...activeCustomModules(part.key)].filter(m => !chosen.includes(m.id));
+        const pool = [...routineModules[part.key].filter(m => !fixedDayStages.includes(m.id) && !m.retired), ...activeCustomModules(part.key)].filter(m => !chosen.includes(m.id));
         const chosenHtml = chosen.length
           ? chosen.map((id, i) => builderCardHtml(findModule(id), part.key, true, i, chosen.length)).join('')
           : `<div class="zone-empty">${part.fixed ? 'אפשר להוסיף כאן תרגולים אישיים לביצוע במהלך היום' : 'גררו לכאן תרגולים מהמאגר, או לחצו על ＋ ליד תרגול'}</div>`;
@@ -2969,20 +2964,13 @@
     function dayStageHtml(id, entry) {
       if (id === 'd-identify') {
         const count = identifyCount(entry);
-        const voiceCount = Array.isArray(entry.identifiedVoices) ? entry.identifiedVoices.length : 0;
-        const tally = voiceTallies(entry);
-        const chips = Object.keys(tally).map(v => `<span class="voice-chip">${escapeHtml(v)}${tally[v] > 1 ? ` ×${tally[v]}` : ''}<button type="button" data-act="voice-remove" data-voice="${escapeHtml(v)}" aria-label="הסרת זיהוי אחד של ${escapeHtml(v)}">✕</button></span>`).join('');
         return `<div class="md-stage" data-stage="identify">
           <div class="md-stage-head"><span class="stage-num">1</span><div><h4>זיהוי</h4><div class="muted">סמנו בכל פעם שזיהיתם מחשבה או קול מחלישים.</div></div><div class="md-count" aria-label="זיהויים היום">${count}<small>היום</small></div></div>
           <div class="md-row">
             <button type="button" class="button-yellow" data-act="identify-quick">＋ זיהיתי</button>
-            <button type="button" class="button-light" data-act="toggle-voices" aria-expanded="${voicePickerOpen}">${voicePickerOpen ? 'סגירת רשימת הקולות' : 'בחירת הקול מבאר הפחד'}</button>
-            <button type="button" class="button-light" data-act="note-open" data-kind="identify">✎ תיעוד במילים</button>
-            <button type="button" class="md-minus" data-act="minus" data-field="triggerCount" aria-label="הפחתת זיהוי אחד" ${count <= voiceCount ? 'disabled title="כדי להסיר קול שסומן — לחצו על ✕ ליד הקול"' : ''}>−</button>
+            <button type="button" class="md-minus" data-act="minus" data-field="triggerCount" aria-label="הפחתת זיהוי אחד" ${count ? '' : 'disabled'}>−</button>
           </div>
-          ${voicePickerOpen ? `<div class="voice-picker"><span class="picker-note">איזה קול מבאר הפחד זיהיתם? הבחירה נשמרת ומתווספת למונה.</span>${fearWellVoices.map(v => `<button type="button" class="voice-btn" data-act="voice" data-voice="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join('')}</div>` : ''}
-          ${chips ? `<div class="voice-today"><span class="muted">הקולות שזיהיתי היום:</span>${chips}</div>` : ''}
-          ${noteBoxHtml('identify')}${notesHtml(entry, 'identify')}
+          ${notesHtml(entry, 'identify')}
         </div>`;
       }
       if (id === 'd-stop') {
@@ -2991,10 +2979,9 @@
           <div class="md-stage-head"><span class="stage-num">2</span><div><h4>עצירה</h4><div class="muted">עצירת התגובה האוטומטית באמצעות מחשבה או פעולה. סמנו בכל פעם שהצלחתם לעצור.</div></div><div class="md-count" aria-label="עצירות היום">${count}<small>היום</small></div></div>
           <div class="md-row">
             <button type="button" class="button-yellow" data-act="plus" data-field="stopCount">＋ עצרתי</button>
-            <button type="button" class="button-light" data-act="note-open" data-kind="stop">✎ תיעוד במילים</button>
             <button type="button" class="md-minus" data-act="minus" data-field="stopCount" aria-label="הפחתת עצירה אחת" ${count ? '' : 'disabled'}>−</button>
           </div>
-          ${noteBoxHtml('stop')}${notesHtml(entry, 'stop')}
+          ${notesHtml(entry, 'stop')}
         </div>`;
       }
       if (id === 'd-replace') {
@@ -3140,7 +3127,11 @@
         case 'minus': {
           const field = btn.dataset.field;
           const current = field === 'triggerCount' ? identifyCount(entry) : countValue(entry, field);
-          patchEntry(myDayDate, { [field]: Math.max(0, current - 1) });
+          const patch = { [field]: Math.max(0, current - 1) };
+          if (field === 'triggerCount' && Array.isArray(entry.identifiedVoices) && entry.identifiedVoices.length >= current) {
+            patch.identifiedVoices = entry.identifiedVoices.slice(0, -1);
+          }
+          patchEntry(myDayDate, patch);
           break;
         }
         case 'note-open':
@@ -3305,7 +3296,19 @@
       if (myDayDate !== getTodayDateStr()) renderMyDay();
     }
 
+    // מודול שהוסר מהמאגר (כמו משפט העוגן) יוצא מהשגרה השמורה מהיום והלאה — כגרסה חדשה, כך שימים קודמים לא משתנים
+    function removeRetiredModulesFromRoutine() {
+      const raw = readJson(routineKey);
+      if (!raw || !raw.savedAt) return;
+      const retired = Object.values(routineModules).flat().filter(m => m.retired).map(m => m.id);
+      const has = ['morning', 'day', 'evening'].some(part => Array.isArray(raw[part]) && raw[part].some(id => retired.includes(id)));
+      if (!has) return;
+      const routine = getRoutine();
+      commitRoutine(routine.morning, routine.day, routine.evening);
+    }
+
     function setupMyDay() {
+      removeRetiredModulesFromRoutine();
       document.getElementById('builderParts').addEventListener('click', onBuilderClick);
       document.getElementById('builderParts').addEventListener('pointerdown', onBuilderPointerDown);
       document.getElementById('saveRoutineBtn').addEventListener('click', saveRoutineFromBuilder);
