@@ -2791,7 +2791,7 @@
     // ---------- מצב ב': מסך "היום שלי" ----------
     function isModuleDone(entry, id) {
       if (moduleDoneFields[id]) return !!entry[moduleDoneFields[id]];
-      if (fiveListFields[id]) return Array.isArray(entry[fiveListFields[id]]) && entry[fiveListFields[id]].some(s => s && s.trim());
+      if (fiveListFields[id]) return fiveListWritten(entry, id) || saidAloud(entry, id);
       if (id === 'm-anchor') return !!getAnchorText(entry);
       if (id === 'm-selflove') return !!entry.selfLoveExercise;
       return !!(entry.practiceDone && entry.practiceDone[id]);
@@ -2842,6 +2842,21 @@
         </div>`;
     }
 
+    // ברשימות האלה אפשר גם לומר בעל פה במקום לכתוב (נשמר ב-practiceDone)
+    const sayAloudModules = ['e-proud', 'e-good'];
+
+    function fiveListWritten(entry, id) {
+      return Array.isArray(entry[fiveListFields[id]]) && entry[fiveListFields[id]].some(s => s && s.trim());
+    }
+
+    function saidAloud(entry, id) {
+      return !!(entry.practiceDone && entry.practiceDone[id]);
+    }
+
+    function fiveListBadge(entry, id) {
+      return fiveListWritten(entry, id) ? '✓ נכתב היום' : '✓ נאמר היום';
+    }
+
     function fiveListBodyHtml(id, entry) {
       const values = Array.isArray(entry[fiveListFields[id]]) ? entry[fiveListFields[id]] : [];
       const placeholders = {
@@ -2852,7 +2867,10 @@
       return `<div class="md-five">${[0, 1, 2, 3, 4].map(i => `<label><span class="num">${i + 1}</span>
           <input type="text" data-five="${id}" data-index="${i}" value="${escapeHtml(values[i] || '')}" placeholder="${placeholders[id]}"></label>`).join('')}
         </div>
-        <div class="md-row"><span class="muted">נשמר אוטומטית תוך כדי כתיבה.</span><span class="md-saved" data-saved-for="${id}"></span></div>`;
+        <div class="md-row"><span class="muted">נשמר אוטומטית תוך כדי כתיבה.</span><span class="md-saved" data-saved-for="${id}"></span></div>
+        ${sayAloudModules.includes(id) ? `<div class="md-row md-said-row"><span class="muted">או בלי לכתוב:</span>${saidAloud(entry, id)
+          ? `<button type="button" class="button-light md-done-btn done" data-act="undone" data-module="${id}" aria-pressed="true" title="לחיצה מבטלת את הסימון">✓ אמרתי בעל פה</button>`
+          : `<button type="button" class="button-yellow md-done-btn" data-act="done" data-module="${id}" aria-pressed="false">אמרתי בעל פה</button>`}</div>` : ''}`;
     }
 
     function anchorBodyHtml(entry) {
@@ -2919,7 +2937,7 @@
       const mod = findModule(id);
       const open = openModules.has(id);
       const done = isModuleDone(entry, id);
-      const badge = done ? `<span class="md-done-badge">${fiveListFields[id] ? '✓ נכתב היום' : id === 'm-anchor' ? '✓ נבחר' : '✓ עשיתי'}</span>` : '';
+      const badge = done ? `<span class="md-done-badge">${fiveListFields[id] ? fiveListBadge(entry, id) : id === 'm-anchor' ? '✓ נבחר' : '✓ עשיתי'}</span>` : '';
       return `<div class="md-module${open ? ' open' : ''}" data-module="${id}">
         <button type="button" class="md-module-head" data-act="toggle-module" aria-expanded="${open}">
           <span class="b-icon" aria-hidden="true">${mod.icon}</span><span class="md-module-title">${escapeHtml(mod.title)}</span>${badge}<span class="md-chev" aria-hidden="true">⌄</span>
@@ -3226,10 +3244,12 @@
       if (done && !badge) {
         badge = document.createElement('span');
         badge.className = 'md-done-badge';
-        badge.textContent = fiveListFields[id] ? '✓ נכתב היום' : '✓ נבחר';
+        badge.textContent = fiveListFields[id] ? fiveListBadge(getEntry(myDayDate), id) : '✓ נבחר';
         moduleEl.insertBefore(badge, moduleEl.querySelector('.md-chev'));
       } else if (!done && badge) {
         badge.remove();
+      } else if (done && badge && fiveListFields[id]) {
+        badge.textContent = fiveListBadge(getEntry(myDayDate), id);
       }
     }
 
