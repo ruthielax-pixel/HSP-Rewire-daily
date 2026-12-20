@@ -405,6 +405,16 @@
     .j-summary-msg{color:var(--navy-700);line-height:1.7}
     .j-sum-list{margin:6px 0 0;padding-inline-start:20px}
     .j-sum-list li{margin-bottom:4px}
+    .home-rounds{margin-top:14px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .home-rounds h3{margin:0 0 4px;font-size:1.1rem}
+    .home-rounds ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+    .hr-item{width:100%;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--blue-100);color:var(--navy-900);cursor:pointer;box-shadow:none;font:inherit}
+    .hr-item.active{border-color:var(--gold-500);background:#fff9dc}
+    .hr-item.planned{border-style:dashed}
+    .hr-item.preview{cursor:default}
+    .hr-row{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+    .hr-state{font-weight:700;color:var(--navy-700);font-size:.92rem}
+    .hr-item .j-strip{margin-top:8px}
     .j-upcoming{margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
     .j-upcoming h3{margin:0 0 4px}
     .j-upcoming ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
@@ -459,6 +469,7 @@
       <div><span class="j-kicker">המסע שלי – 21 ימים של תרגול</span><strong id="journeyCardTitle"></strong><div class="muted" id="journeyCardSub"></div></div>
       <div class="j-strip" id="journeyCardStrip" aria-hidden="true"></div>
     </div>
+    <div class="home-rounds" id="homeRounds"></div>
 
     <div class="backup-box">
       <h3>גיבוי ושחזור</h3>
@@ -3798,6 +3809,7 @@
       const stripEl = document.getElementById('journeyCardStrip');
       const badge = document.getElementById('streakCount');
       if (!title) return;
+      renderHomeRounds();
       const cycles = getCycles();
       const active = cycles.find(c => c.status === 'active');
       const started = cycles.filter(c => c.status !== 'planned');
@@ -3823,8 +3835,82 @@
       }
     }
 
+    // העמוד הראשי: שלושת המחזורים (או כל המחזורים של המסע הנוכחי) מוצגים מיד, עם כפתור להוספת מחזור.
+    function renderHomeRounds() {
+      const box = document.getElementById('homeRounds');
+      if (!box) return;
+      const cycles = getCycles();
+      const active = cycles.find(c => c.status === 'active');
+      const today = getTodayDateStr();
+      const futureStrip = '<span class="j-seg future"></span>'.repeat(CYCLE_LENGTH);
+      let shown;
+      if (active) {
+        shown = cycles.filter(c => c.status === 'active' || c.status === 'planned');
+        const done = cycles.filter(c => c.status === 'completed');
+        while (shown.length < 3 && done.length) shown.unshift(done.pop());
+      } else {
+        shown = cycles.slice(-3);
+      }
+      let items;
+      if (shown.length) {
+        items = shown.map(c => {
+          let state, strip;
+          if (c.status === 'active') {
+            state = `פעיל · יום ${cycleDayNumber(c, today)} מתוך 21`;
+            strip = cycleDays(c).map(d => `<span class="j-seg ${d.status}"></span>`).join('');
+          } else if (c.status === 'completed') {
+            state = 'הושלם 🌟';
+            strip = cycleDays(c).map(d => `<span class="j-seg ${d.status}"></span>`).join('');
+          } else {
+            state = 'מתחיל אוטומטית';
+            strip = futureStrip;
+          }
+          return `<li><button type="button" class="hr-item ${c.status}" data-act="hr-open" data-cycle="${c.cycleId}" aria-label="מחזור ${c.cycleNumber}: ${state}">
+            <div class="hr-row"><span><strong>מחזור ${c.cycleNumber}</strong> · ${displayDate(c.startDate, true)} – ${displayDate(c.endDate, true)}</span><span class="hr-state">${state}</span></div>
+            <div class="j-strip" aria-hidden="true">${strip}</div>
+          </button></li>`;
+        }).join('');
+      } else {
+        // עוד לא התחילו: תצוגה מקדימה של שלושת המחזורים אם מתחילים היום
+        items = [0, 1, 2].map(i => {
+          const start = shiftDateStr(today, i * CYCLE_LENGTH);
+          return `<li><div class="hr-item planned preview">
+            <div class="hr-row"><span><strong>מחזור ${i + 1}</strong> · ${displayDate(start, true)} – ${displayDate(shiftDateStr(start, CYCLE_LENGTH - 1), true)}</span><span class="hr-state">21 ימים</span></div>
+            <div class="j-strip" aria-hidden="true">${futureStrip}</div>
+          </div></li>`;
+        }).join('');
+      }
+      let action;
+      if (active) action = '<button type="button" class="button-light" data-act="hr-add">+ הוספת מחזור נוסף של 21 ימים</button>';
+      else if (cycles.length) action = '<button type="button" class="button-yellow" data-act="hr-start">מתחילים מסע חדש – 3 מחזורים של 21 ימים</button>';
+      else action = '<button type="button" class="button-yellow" data-act="hr-start">מתחילים את המסע</button>';
+      box.innerHTML = `<h3>המחזורים שלי</h3>
+        <p class="muted" style="margin:0">כל מחזור הוא 21 ימים, ומתחיל ביום שאחרי סיום המחזור שלפניו.${shown.length ? ' לחצו על מחזור כדי לראות את הלוח שלו.' : ''}</p>
+        <ul>${items}</ul>
+        <div class="md-row" style="margin-top:12px">${action}</div>`;
+    }
+
+    function onHomeRoundsClick(e) {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      if (btn.dataset.act === 'hr-add') {
+        const added = addPlannedCycle();
+        if (added) showToast(`✓ נוסף מחזור ${added.cycleNumber}: ${displayDate(added.startDate, true)} – ${displayDate(added.endDate, true)}`);
+        renderJourneyCard();
+      } else if (btn.dataset.act === 'hr-start') {
+        const cycle = startNewCycle();
+        if (cycle) showToast(`✓ מחזור ${cycle.cycleNumber} התחיל — יום 1 מתוך 21`);
+        renderDashboardProgress();
+      } else if (btn.dataset.act === 'hr-open') {
+        showJourneyView();
+        journeyCycleId = btn.dataset.cycle;
+        renderJourney();
+      }
+    }
+
     function setupJourney() {
       upgradeExistingJourney();
+      document.getElementById('homeRounds').addEventListener('click', onHomeRoundsClick);
       document.getElementById('journeyContent').addEventListener('click', onJourneyClick);
       document.getElementById('backFromJourneyBtn').addEventListener('click', showDashboard);
       const card = document.getElementById('openJourneyBtn');
