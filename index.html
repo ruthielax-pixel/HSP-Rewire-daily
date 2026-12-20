@@ -405,6 +405,13 @@
     .j-summary-msg{color:var(--navy-700);line-height:1.7}
     .j-sum-list{margin:6px 0 0;padding-inline-start:20px}
     .j-sum-list li{margin-bottom:4px}
+    .j-upcoming{margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .j-upcoming h3{margin:0 0 4px}
+    .j-upcoming ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+    .j-upcoming li{padding:10px 12px;border-radius:12px;border:1px dashed var(--blue-300);background:var(--blue-100)}
+    .j-up-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .j-up-row .button-link{padding:2px 6px;font-size:.9rem}
+    .j-upcoming .j-strip{margin-top:8px}
     .j-history{margin-top:22px;padding:12px 16px;border-radius:14px;background:var(--blue-100);border:1px solid var(--border)}
     .j-history summary{cursor:pointer;font-weight:700;color:var(--navy-700)}
     .j-history ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
@@ -2282,7 +2289,7 @@
       ],
       evening: [
         { id: 'e-proud', icon: '🌟', title: 'חמישה דברים שאני גאה שעשיתי היום', desc: 'דברים קטנים או גדולים.' },
-        { id: 'e-good', icon: '🌼', title: 'חמישה דברים טובים שקרו לי היום', desc: 'רגעים טובים מהיום.' },
+        { id: 'e-good', icon: '🌼', title: 'תודה על חמישה דברים שקרו היום', desc: 'רגעים טובים מהיום.' },
         { id: 'e-grateful', icon: '💛', title: 'חמישה דברים שאני מודה עליהם היום', desc: 'דברים שמעוררים הכרת תודה.' },
         { id: 'e-video', icon: '🎬', title: 'צפייה בסרטון אני עתידי', desc: 'הסרטון האישי שלכם.' },
         { id: 'e-mantras', icon: '✨', title: 'אמירת מנטרות יצירת מציאות', desc: 'אותן מנטרות אישיות כמו בבוקר.' },
@@ -3378,13 +3385,19 @@
     }
 
     // רשימת המחזורים. מחזור שעבר את יום 21 מסומן אוטומטית כ"הושלם".
+    // מחזור "מתוכנן" (planned) מתחיל אוטומטית ביום שאחרי סיום המחזור שלפניו.
     function getCycles() {
       const raw = readJson(cyclesKey);
       const cycles = (Array.isArray(raw) ? raw : []).filter(c => c && c.cycleId && /^\d{4}-\d{2}-\d{2}$/.test(c.startDate || ''));
+      cycles.sort((a, b) => a.cycleNumber - b.cycleNumber);
       const today = getTodayDateStr();
       let changed = false;
       cycles.forEach(c => {
         if (!c.endDate) { c.endDate = shiftDateStr(c.startDate, CYCLE_LENGTH - 1); changed = true; }
+        if (c.status === 'planned' && today >= c.startDate && !cycles.some(o => o.status === 'active')) {
+          c.status = 'active';
+          changed = true;
+        }
         if (c.status === 'active' && today > c.endDate) {
           c.status = 'completed';
           c.completedAt = new Date().toISOString();
@@ -3417,8 +3430,59 @@
         completedAt: null,
       };
       cycles.push(cycle);
+      for (let i = 0; i < EXTRA_PLANNED_CYCLES; i++) pushPlannedCycle(cycles);
       localStorage.setItem(cyclesKey, JSON.stringify(cycles));
       return cycle;
+    }
+
+    // מחזורים נוספים: כשמתחילים מסע נוצרים מיד עוד שני מחזורים של 21 ימים, ואפשר להוסיף עוד לפי הבחירה.
+    const EXTRA_PLANNED_CYCLES = 2;
+    const cyclesUpgradeKey = 'dailyRewire-cycles-planned-added';
+
+    function pushPlannedCycle(cycles) {
+      const last = cycles.reduce((m, c) => (!m || c.cycleNumber > m.cycleNumber ? c : m), null);
+      if (!last) return null;
+      const startDate = shiftDateStr(last.endDate, 1);
+      const cycle = {
+        cycleId: 'cycle-' + Date.now().toString(36) + '-' + (last.cycleNumber + 1),
+        cycleNumber: last.cycleNumber + 1,
+        startDate,
+        endDate: shiftDateStr(startDate, CYCLE_LENGTH - 1),
+        status: 'planned',
+        createdAt: new Date().toISOString(),
+        completedAt: null,
+      };
+      cycles.push(cycle);
+      return cycle;
+    }
+
+    function addPlannedCycle() {
+      const cycles = getCycles();
+      if (!cycles.some(c => c.status === 'active')) return null;
+      const cycle = pushPlannedCycle(cycles);
+      localStorage.setItem(cyclesKey, JSON.stringify(cycles));
+      return cycle;
+    }
+
+    // הסרה רק של המחזור המתוכנן האחרון (עוד לא התחיל, אין בו נתונים)
+    function removeLastPlannedCycle() {
+      const cycles = getCycles();
+      const last = cycles[cycles.length - 1];
+      if (!last || last.status !== 'planned') return false;
+      cycles.pop();
+      localStorage.setItem(cyclesKey, JSON.stringify(cycles));
+      return true;
+    }
+
+    // פעם אחת: למי שכבר באמצע מחזור, נוספים שני המחזורים הבאים
+    function upgradeExistingJourney() {
+      if (localStorage.getItem(cyclesUpgradeKey)) return;
+      const cycles = getCycles();
+      if (cycles.some(c => c.status === 'active') && !cycles.some(c => c.status === 'planned')) {
+        for (let i = 0; i < EXTRA_PLANNED_CYCLES; i++) pushPlannedCycle(cycles);
+        localStorage.setItem(cyclesKey, JSON.stringify(cycles));
+      }
+      localStorage.setItem(cyclesUpgradeKey, new Date().toISOString());
     }
 
     const dayStageTitles = {
@@ -3587,7 +3651,29 @@
       </div>`;
     }
 
-    function journeyHistoryHtml(cycles, shownId) {
+    function journeyUpcomingHtml(cycles) {
+      const planned = cycles.filter(c => c.status === 'planned');
+      const active = cycles.find(c => c.status === 'active');
+      if (!active) return '';
+      const journey = [active, ...planned];
+      const lastEnd = journey[journey.length - 1].endDate;
+      const items = planned.map((c, i) => `<li>
+          <div class="j-up-row"><span><strong>מחזור ${c.cycleNumber}</strong> · ${displayDate(c.startDate, true)} – ${displayDate(c.endDate, true)} · מתחיל אוטומטית</span>
+          ${i === planned.length - 1 ? `<button type="button" class="button-link" data-act="j-remove-planned" aria-label="הסרת מחזור ${c.cycleNumber}">הסרה</button>` : ''}</div>
+          <div class="j-strip" aria-hidden="true">${'<span class="j-seg future"></span>'.repeat(CYCLE_LENGTH)}</div>
+        </li>`).join('');
+      return `<div class="j-upcoming">
+        <h3>המחזורים הבאים במסע</h3>
+        <p class="muted" style="margin:0">${planned.length
+          ? `המסע שלי: ${journey.length} מחזורים של 21 ימים, עד ${displayDate(lastEnd, true)}. כל מחזור מתחיל ביום שאחרי סיום המחזור שלפניו.`
+          : 'אין כרגע מחזורים נוספים אחרי המחזור הנוכחי.'}</p>
+        ${items ? `<ul>${items}</ul>` : ''}
+        <div class="md-row" style="margin-top:12px"><button type="button" class="button-light" data-act="j-add-planned">+ הוספת מחזור נוסף של 21 ימים</button></div>
+      </div>`;
+    }
+
+    function journeyHistoryHtml(allCycles, shownId) {
+      const cycles = allCycles.filter(c => c.status !== 'planned');
       const others = cycles.filter(c => c.cycleId !== shownId);
       if (!others.length) return '';
       return `<details class="j-history"${journeyCycleId ? ' open' : ''}>
@@ -3617,13 +3703,15 @@
         </div>`;
         return;
       }
-      const cycle = cycles.find(c => c.cycleId === journeyCycleId) || active || cycles[cycles.length - 1];
+      const started = cycles.filter(c => c.status !== 'planned');
+      const cycle = cycles.find(c => c.cycleId === journeyCycleId) || active || started[started.length - 1] || cycles[cycles.length - 1];
       const days = cycleDays(cycle);
       const today = getTodayDateStr();
       if (!journeySelectedDate || journeySelectedDate < cycle.startDate || journeySelectedDate > cycle.endDate) {
         journeySelectedDate = cycle.status === 'active' ? today : null;
       }
       const isActive = cycle.status === 'active';
+      const isCompleted = cycle.status === 'completed';
       const dayNow = isActive ? cycleDayNumber(cycle, today) : CYCLE_LENGTH;
       const practicedDays = days.filter(d => d.status !== 'future' && d.done > 0).length;
       const strip = days.map(d => `<span class="j-seg ${d.status}" title="יום ${d.dayNumber}"></span>`).join('');
@@ -3636,7 +3724,7 @@
         </div>
         ${viewingPast ? `<div class="j-viewing">מוצג מחזור קודם. <button type="button" class="button-link" data-act="j-cycle" data-cycle="${active.cycleId}">חזרה למחזור הנוכחי</button></div>` : ''}
         <div class="j-snapshot">
-          <div class="j-snap-title">מחזור ${cycle.cycleNumber} – ${isActive ? `יום ${dayNow} מתוך 21` : 'הושלם'}</div>
+          <div class="j-snap-title">מחזור ${cycle.cycleNumber} – ${isActive ? `יום ${dayNow} מתוך 21` : isCompleted ? 'הושלם' : 'מתוכנן'}</div>
           <div class="j-snap-facts">
             <span>התחלה: <strong>${displayDate(cycle.startDate, true)}</strong></span>
             <span>סיום ${isActive ? 'מתוכנן' : ''}: <strong>${displayDate(cycle.endDate, true)}</strong></span>
@@ -3645,12 +3733,13 @@
           <div class="j-strip" aria-hidden="true">${strip}</div>
           ${isActive ? '<div class="j-snap-note">יום שבו לא תרגלתי לא מאפס את המסע — הוא פשוט חלק ממנו.</div>' : ''}
         </div>
-        ${!isActive ? cycleSummaryHtml(cycle, days) : ''}
-        ${!isActive && !active ? '<div class="md-row" style="justify-content:center;margin:16px 0"><button type="button" class="button-yellow j-big" data-act="j-start">מתחילים מחזור חדש של 21 ימים</button></div>' : ''}
+        ${isCompleted ? cycleSummaryHtml(cycle, days) : ''}
+        ${isCompleted && !active ? '<div class="md-row" style="justify-content:center;margin:16px 0"><button type="button" class="button-yellow j-big" data-act="j-start">מתחילים מחזור חדש של 21 ימים</button></div>' : ''}
         <h3 class="j-board-title">לוח 21 הימים</h3>
         <p class="muted" style="margin-top:0">לחצו על יום כדי לראות את פירוט התרגול שלו.</p>
         ${journeyBoardHtml(cycle, days)}
         ${journeyDayDetailHtml(selected)}
+        ${journeyUpcomingHtml(cycles)}
         ${journeyHistoryHtml(cycles, cycle.cycleId)}
         <div class="md-row" style="margin-top:18px"><button type="button" class="button-blue" data-act="j-myday">לתרגול של היום ←</button></div>`;
     }
@@ -3682,6 +3771,16 @@
           renderJourney();
           window.scrollTo(0, 0);
           return;
+        case 'j-add-planned': {
+          const added = addPlannedCycle();
+          if (added) showToast(`✓ נוסף מחזור ${added.cycleNumber}: ${displayDate(added.startDate, true)} – ${displayDate(added.endDate, true)}`);
+          renderJourney();
+          return;
+        }
+        case 'j-remove-planned':
+          if (removeLastPlannedCycle()) showToast('המחזור הוסר');
+          renderJourney();
+          return;
         case 'j-myday':
           showMyDayView();
           return;
@@ -3701,7 +3800,8 @@
       if (!title) return;
       const cycles = getCycles();
       const active = cycles.find(c => c.status === 'active');
-      const last = cycles[cycles.length - 1];
+      const started = cycles.filter(c => c.status !== 'planned');
+      const last = started[started.length - 1];
       if (active) {
         const days = cycleDays(active);
         const dayNow = cycleDayNumber(active, getTodayDateStr());
@@ -3724,6 +3824,7 @@
     }
 
     function setupJourney() {
+      upgradeExistingJourney();
       document.getElementById('journeyContent').addEventListener('click', onJourneyClick);
       document.getElementById('backFromJourneyBtn').addEventListener('click', showDashboard);
       const card = document.getElementById('openJourneyBtn');
